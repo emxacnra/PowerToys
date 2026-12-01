@@ -397,8 +397,7 @@
                             x:Uid="NewPlus_Product_Name"
                             helpers:NavHelper.NavigateTo="views:NewPlusPage"
                             AutomationProperties.AutomationId="NewPlusNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/NewPlus.png}"
-                            Visibility="Collapsed" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/NewPlus.png}" />
                         <NavigationViewItem
                             x:Name="PeekNavigationItem"
                             x:Uid="Shell_Peek"

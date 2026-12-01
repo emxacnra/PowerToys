@@ -306,6 +306,7 @@ int runner(bool isProcessElevated, bool openSettings, std::string settingsWindow
             L"PowerToys.FancyZonesModuleInterface.dll",
             L"PowerToys.FindMyMouse.dll",
             L"PowerToys.AlwaysOnTopModuleInterface.dll",
+            L"WinUI3Apps/PowerToys.NewPlus.ShellExtension.dll",
             L"WinUI3Apps/PowerToys.Peek.dll",
             L"PowerToys.LightSwitchModuleInterface.dll",
             L"PowerToys.PowerDisplayModuleInterface.dll",

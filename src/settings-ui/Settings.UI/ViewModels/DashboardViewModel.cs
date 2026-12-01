@@ -207,6 +207,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             ModuleType.AlwaysOnTop,
             ModuleType.FindMyMouse,
             ModuleType.LightSwitch,
+            ModuleType.NewPlus,
             ModuleType.Peek,
             ModuleType.GrabAndMove,
         };
