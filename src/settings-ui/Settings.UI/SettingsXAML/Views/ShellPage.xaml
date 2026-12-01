@@ -194,25 +194,29 @@
                             x:Uid="Shell_AdvancedPaste"
                             helpers:NavHelper.NavigateTo="views:AdvancedPastePage"
                             AutomationProperties.AutomationId="AdvancedPasteNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/AdvancedPaste.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/AdvancedPaste.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="AwakeNavigationItem"
                             x:Uid="Shell_Awake"
                             helpers:NavHelper.NavigateTo="views:AwakePage"
                             AutomationProperties.AutomationId="AwakeNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/Awake.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/Awake.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="CmdPalNavigationItem"
                             x:Uid="Shell_CmdPal"
                             helpers:NavHelper.NavigateTo="views:CmdPalPage"
                             AutomationProperties.AutomationId="CmdPalNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/CmdPal.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/CmdPal.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="ColorPickerNavigationItem"
                             x:Uid="Shell_ColorPicker"
                             helpers:NavHelper.NavigateTo="views:ColorPickerPage"
                             AutomationProperties.AutomationId="ColorPickerNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ColorPicker.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ColorPicker.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="LightSwitchNavigationItem"
                             x:Uid="Shell_LightSwitch"
@@ -224,31 +228,36 @@
                             x:Uid="Shell_PowerLauncher"
                             helpers:NavHelper.NavigateTo="views:PowerLauncherPage"
                             AutomationProperties.AutomationId="PowerLauncherNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/PowerToysRun.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/PowerToysRun.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="MeasureToolNavigationItem"
                             x:Uid="Shell_MeasureTool"
                             helpers:NavHelper.NavigateTo="views:MeasureToolPage"
                             AutomationProperties.AutomationId="ScreenRulerNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ScreenRuler.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ScreenRuler.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="ShortcutGuideNavigationItem"
                             x:Uid="Shell_ShortcutGuide"
                             helpers:NavHelper.NavigateTo="views:ShortcutGuidePage"
                             AutomationProperties.AutomationId="ShortcutGuideNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ShortcutGuide.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ShortcutGuide.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="TextExtractorNavigationItem"
                             x:Uid="Shell_TextExtractor"
                             helpers:NavHelper.NavigateTo="views:PowerOcrPage"
                             AutomationProperties.AutomationId="TextExtractorNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/TextExtractor.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/TextExtractor.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="ZoomItNavigationItem"
                             x:Uid="Shell_ZoomIt"
                             helpers:NavHelper.NavigateTo="views:ZoomItPage"
                             AutomationProperties.AutomationId="ZoomItNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ZoomIt.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ZoomIt.png}"
+                            Visibility="Collapsed" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
@@ -271,7 +280,8 @@
                             x:Uid="Shell_CropAndLock"
                             helpers:NavHelper.NavigateTo="views:CropAndLockPage"
                             AutomationProperties.AutomationId="CropAndLockNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/CropAndLock.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/CropAndLock.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="FancyZonesNavigationItem"
                             x:Uid="Shell_FancyZones"
@@ -289,13 +299,15 @@
                             x:Uid="Shell_AltWindowCycle"
                             helpers:NavHelper.NavigateTo="views:AltWindowCyclePage"
                             AutomationProperties.AutomationId="AltWindowCycleNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/WindowHopper.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/WindowHopper.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="WorkspacesNavigationItem"
                             x:Uid="Shell_Workspaces"
                             helpers:NavHelper.NavigateTo="views:WorkspacesPage"
                             AutomationProperties.AutomationId="WorkspacesNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/Workspaces.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/Workspaces.png}"
+                            Visibility="Collapsed" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
@@ -315,7 +327,8 @@
                             x:Uid="Shell_KeyboardManager"
                             helpers:NavHelper.NavigateTo="views:KeyboardManagerPage"
                             AutomationProperties.AutomationId="KeyboardManagerNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/KeyboardManager.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/KeyboardManager.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="MouseUtilitiesNavigationItem"
                             x:Uid="Shell_MouseUtilities"
@@ -331,7 +344,8 @@
                             x:Uid="Shell_MouseWithoutBorders"
                             helpers:NavHelper.NavigateTo="views:MouseWithoutBordersPage"
                             AutomationProperties.AutomationId="MouseWithoutBordersNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/MouseWithoutBorders.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/MouseWithoutBorders.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="PowerDisplayNavigationItem"
                             x:Uid="Shell_PowerDisplay"
@@ -343,7 +357,8 @@
                             x:Uid="Shell_QuickAccent"
                             helpers:NavHelper.NavigateTo="views:PowerAccentPage"
                             AutomationProperties.AutomationId="QuickAccentNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/QuickAccent.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/QuickAccent.png}"
+                            Visibility="Collapsed" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
@@ -360,26 +375,30 @@
                             x:Uid="Shell_PowerPreview"
                             helpers:NavHelper.NavigateTo="views:PowerPreviewPage"
                             AutomationProperties.AutomationId="PowerPreviewNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/FileExplorerPreview.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/FileExplorerPreview.png}"
+                            Visibility="Collapsed" />
                         <!--  File Explorer Thumbnails  -->
                         <NavigationViewItem
                             x:Name="FileLocksmithNavigationItem"
                             x:Uid="Shell_FileLocksmith"
                             helpers:NavHelper.NavigateTo="views:FileLocksmithPage"
                             AutomationProperties.AutomationId="FileLocksmithNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/FileLocksmith.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/FileLocksmith.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="ImageResizerNavigationItem"
                             x:Uid="Shell_ImageResizer"
                             helpers:NavHelper.NavigateTo="views:ImageResizerPage"
                             AutomationProperties.AutomationId="ImageResizerNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ImageResizer.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/ImageResizer.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="NewPlusNavigationItem"
                             x:Uid="NewPlus_Product_Name"
                             helpers:NavHelper.NavigateTo="views:NewPlusPage"
                             AutomationProperties.AutomationId="NewPlusNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/NewPlus.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/NewPlus.png}"
+                            Visibility="Collapsed" />
                         <NavigationViewItem
                             x:Name="PeekNavigationItem"
                             x:Uid="Shell_Peek"
@@ -391,7 +410,8 @@
                             x:Uid="Shell_PowerRename"
                             helpers:NavHelper.NavigateTo="views:PowerRenamePage"
                             AutomationProperties.AutomationId="PowerRenameNavItem"
-                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/PowerRename.png}" />
+                            Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/PowerRename.png}"
+                            Visibility="Collapsed" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
@@ -401,7 +421,8 @@
                     x:Uid="Shell_TopLevelAdvanced"
                     AutomationProperties.AutomationId="AdvancedNavItem"
                     Icon="{ui:BitmapIcon Source=/Assets/Settings/Icons/Advanced.png}"
-                    SelectsOnInvoked="False">
+                    SelectsOnInvoked="False"
+                    Visibility="Collapsed">
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem
                             x:Name="CmdNotFoundNavigationItem"

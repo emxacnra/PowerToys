@@ -200,6 +200,17 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             GlobalHotkeyConflictManager.Instance?.RequestAllConflicts();
         }
 
+        private static readonly HashSet<ModuleType> AllowedModules = new()
+        {
+            ModuleType.PowerDisplay,
+            ModuleType.FancyZones,
+            ModuleType.AlwaysOnTop,
+            ModuleType.FindMyMouse,
+            ModuleType.LightSwitch,
+            ModuleType.Peek,
+            ModuleType.GrabAndMove,
+        };
+
         /// <summary>
         /// Builds the master list of module items. Called once during initialization.
         /// Each module item contains its configuration, enabled state, and GPO lock status.
@@ -210,7 +221,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
             foreach (ModuleType moduleType in Enum.GetValues<ModuleType>())
             {
-                if (moduleType == ModuleType.GeneralSettings)
+                if (!AllowedModules.Contains(moduleType))
                 {
                     continue;
                 }
