@@ -1,0 +1,56 @@
+{
+  "custom-layouts": [
+    {
+      "uuid": "{B746BF5B-D642-4CDF-9047-519686AC735B}",
+      "name": "Prism\u002B",
+      "type": "grid",
+      "info": {
+        "rows": 1,
+        "columns": 3,
+        "rows-percentage": [
+          10000
+        ],
+        "columns-percentage": [
+          3333,
+          3334,
+          3333
+        ],
+        "cell-child-map": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "show-spacing": false,
+        "spacing": 16,
+        "sensitivity-radius": 15
+      }
+    },
+    {
+      "uuid": "{EFD07ACA-2AC0-4F98-B956-DE74E6AA2D68}",
+      "name": "Acer",
+      "type": "grid",
+      "info": {
+        "rows": 1,
+        "columns": 2,
+        "rows-percentage": [
+          10000
+        ],
+        "columns-percentage": [
+          5000,
+          5000
+        ],
+        "cell-child-map": [
+          [
+            0,
+            1
+          ]
+        ],
+        "show-spacing": false,
+        "spacing": 16,
+        "sensitivity-radius": 0
+      }
+    }
+  ]
+}

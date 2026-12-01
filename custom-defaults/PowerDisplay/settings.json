@@ -1,0 +1,705 @@
+{
+  "properties": {
+    "defaultActivationShortcut": {
+      "win": true,
+      "ctrl": true,
+      "alt": false,
+      "shift": true,
+      "code": 80,
+      "key": ""
+    },
+    "activation_shortcut": {
+      "win": true,
+      "ctrl": false,
+      "alt": false,
+      "shift": false,
+      "code": 192,
+      "key": ""
+    },
+    "monitor_refresh_delay": 1,
+    "mouse_wheel_increment": 2,
+    "mouse_wheel_control_mode": 2,
+    "monitors": [
+      {
+        "name": "ED320QR",
+        "monitorNumber": 1,
+        "monitorIconGlyph": "\uE7F4",
+        "id": "\\\\?\\DISPLAY#ACR0000#7\u00262c90480f\u00263\u0026UID256",
+        "communicationMethod": "DDC/CI",
+        "currentBrightness": 59,
+        "colorTemperatureVcp": 6,
+        "contrast": 0,
+        "volume": 0,
+        "isHidden": false,
+        "enableContrast": false,
+        "enableVolume": false,
+        "enableInputSource": false,
+        "enableRotation": false,
+        "enableColorTemperature": false,
+        "enablePowerState": false,
+        "lastSeenUtc": "2026-12-01T11:29:56.0481044Z",
+        "capabilitiesRaw": "(prot(monitor)type(LCD)model(ACER ED320QR)cmds(01 02 03 07 0C E3 F3)vcp(04 10 12 14(05 06 08 0B) 16 18 1A 59 5A 5B 5C 5D 5E 60(01 0F 11) 62 6C 6E 70 8D 9B 9C 9D 9E 9F A0 D6 E0(00 04 05) E1(00 01 02) E2(00 01 02 03 04 05 06 07 10 11 12) E3 E4 E5 E7(00 01 02) E8(00 01 02 03 04)) mswhql(1)asset_eep(40)mccs_ver(2.2))",
+        "vcpCodesFormatted": [
+          {
+            "code": "0x04",
+            "title": "Restore Factory Defaults (0x04)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x10",
+            "title": "Brightness (0x10)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x12",
+            "title": "Contrast (0x12)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x14",
+            "title": "Select Color Preset (0x14)",
+            "values": "Values: 6500K (0x05), 7500K (0x06), 9300K (0x08), User 1 (0x0B)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x05",
+                "name": "6500K"
+              },
+              {
+                "value": "0x06",
+                "name": "7500K"
+              },
+              {
+                "value": "0x08",
+                "name": "9300K"
+              },
+              {
+                "value": "0x0B",
+                "name": "User 1"
+              }
+            ]
+          },
+          {
+            "code": "0x16",
+            "title": "Video Gain: Red (0x16)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x18",
+            "title": "Video Gain: Green (0x18)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x1A",
+            "title": "Video Gain: Blue (0x1A)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x59",
+            "title": "6 Axis Saturation: Red (0x59)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x5A",
+            "title": "6 Axis Saturation: Yellow (0x5A)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x5B",
+            "title": "6 Axis Saturation: Green (0x5B)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x5C",
+            "title": "6 Axis Saturation: Cyan (0x5C)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x5D",
+            "title": "6 Axis Saturation: Blue (0x5D)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x5E",
+            "title": "6 Axis Saturation: Magenta (0x5E)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x60",
+            "title": "Input Source (0x60)",
+            "values": "Values: VGA-1 (0x01), DisplayPort-1 (0x0F), HDMI-1 (0x11)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x01",
+                "name": "VGA-1"
+              },
+              {
+                "value": "0x0F",
+                "name": "DisplayPort-1"
+              },
+              {
+                "value": "0x11",
+                "name": "HDMI-1"
+              }
+            ]
+          },
+          {
+            "code": "0x62",
+            "title": "Audio Speaker Volume (0x62)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x6C",
+            "title": "Video Black Level: Red (0x6C)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x6E",
+            "title": "Video Black Level: Green (0x6E)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x70",
+            "title": "Video Black Level: Blue (0x70)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x8D",
+            "title": "Audio Mute/Screen Blank (0x8D)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x9B",
+            "title": "6 Axis Hue Control: Yellow (0x9B)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x9C",
+            "title": "6 Axis Hue Control: Green (0x9C)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x9D",
+            "title": "6 Axis Hue Control: Cyan (0x9D)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x9E",
+            "title": "6 Axis Hue Control: Blue (0x9E)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x9F",
+            "title": "6 Axis Hue Control: Magenta (0x9F)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xA0",
+            "title": "Auto Setup On/Off (0xA0)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xD6",
+            "title": "Power Mode (0xD6)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xE0",
+            "title": "Manufacturer Specific (0xE0)",
+            "values": "Values: 0x00, 0x04, 0x05",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": null
+              },
+              {
+                "value": "0x04",
+                "name": null
+              },
+              {
+                "value": "0x05",
+                "name": null
+              }
+            ]
+          },
+          {
+            "code": "0xE1",
+            "title": "Manufacturer Specific (0xE1)",
+            "values": "Values: 0x00, 0x01, 0x02",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": null
+              },
+              {
+                "value": "0x01",
+                "name": null
+              },
+              {
+                "value": "0x02",
+                "name": null
+              }
+            ]
+          },
+          {
+            "code": "0xE2",
+            "title": "Manufacturer Specific (0xE2)",
+            "values": "Values: 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x10, 0x11, 0x12",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": null
+              },
+              {
+                "value": "0x01",
+                "name": null
+              },
+              {
+                "value": "0x02",
+                "name": null
+              },
+              {
+                "value": "0x03",
+                "name": null
+              },
+              {
+                "value": "0x04",
+                "name": null
+              },
+              {
+                "value": "0x05",
+                "name": null
+              },
+              {
+                "value": "0x06",
+                "name": null
+              },
+              {
+                "value": "0x07",
+                "name": null
+              },
+              {
+                "value": "0x10",
+                "name": null
+              },
+              {
+                "value": "0x11",
+                "name": null
+              },
+              {
+                "value": "0x12",
+                "name": null
+              }
+            ]
+          },
+          {
+            "code": "0xE3",
+            "title": "Manufacturer Specific (0xE3)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xE4",
+            "title": "Manufacturer Specific (0xE4)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xE5",
+            "title": "Manufacturer Specific (0xE5)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xE7",
+            "title": "Manufacturer Specific (0xE7)",
+            "values": "Values: 0x00, 0x01, 0x02",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": null
+              },
+              {
+                "value": "0x01",
+                "name": null
+              },
+              {
+                "value": "0x02",
+                "name": null
+              }
+            ]
+          },
+          {
+            "code": "0xE8",
+            "title": "Manufacturer Specific (0xE8)",
+            "values": "Values: 0x00, 0x01, 0x02, 0x03, 0x04",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": null
+              },
+              {
+                "value": "0x01",
+                "name": null
+              },
+              {
+                "value": "0x02",
+                "name": null
+              },
+              {
+                "value": "0x03",
+                "name": null
+              },
+              {
+                "value": "0x04",
+                "name": null
+              }
+            ]
+          }
+        ],
+        "supportsBrightness": true,
+        "supportsContrast": true,
+        "supportsColorTemperature": true,
+        "supportsVolume": true,
+        "supportsInputSource": true,
+        "supportsPowerState": true
+      },
+      {
+        "name": "X490",
+        "monitorNumber": 2,
+        "monitorIconGlyph": "\uE7F4",
+        "id": "\\\\?\\DISPLAY#LHCFFFF#7\u00262c90480f\u00263\u0026UID260",
+        "communicationMethod": "DDC/CI",
+        "currentBrightness": 59,
+        "colorTemperatureVcp": 5,
+        "contrast": 0,
+        "volume": 0,
+        "isHidden": false,
+        "enableContrast": false,
+        "enableVolume": false,
+        "enableInputSource": false,
+        "enableRotation": false,
+        "enableColorTemperature": false,
+        "enablePowerState": false,
+        "lastSeenUtc": "2026-12-01T11:29:56.0481044Z",
+        "capabilitiesRaw": "(prot(monitor)type(lcd)MStarcmds(01 02 03 07 0C E3 F3)vcp(02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60( 11 12 0F 10) AA(01 02) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 02 03 05 ) DF FD)mccs_ver(2.1)mswhql(1))",
+        "vcpCodesFormatted": [
+          {
+            "code": "0x02",
+            "title": "New Control Value (0x02)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x04",
+            "title": "Restore Factory Defaults (0x04)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x05",
+            "title": "Restore Brightness and Contrast (0x05)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x08",
+            "title": "Restore Color Defaults (0x08)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x10",
+            "title": "Brightness (0x10)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x12",
+            "title": "Contrast (0x12)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x14",
+            "title": "Select Color Preset (0x14)",
+            "values": "Values: 6500K (0x05), 9300K (0x08), User 1 (0x0B), User 2 (0x0C)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x05",
+                "name": "6500K"
+              },
+              {
+                "value": "0x08",
+                "name": "9300K"
+              },
+              {
+                "value": "0x0B",
+                "name": "User 1"
+              },
+              {
+                "value": "0x0C",
+                "name": "User 2"
+              }
+            ]
+          },
+          {
+            "code": "0x16",
+            "title": "Video Gain: Red (0x16)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x18",
+            "title": "Video Gain: Green (0x18)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x1A",
+            "title": "Video Gain: Blue (0x1A)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x52",
+            "title": "Active Control (0x52)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0x60",
+            "title": "Input Source (0x60)",
+            "values": "Values: HDMI-1 (0x11), HDMI-2 (0x12), DisplayPort-1 (0x0F), DisplayPort-2 (0x10)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x11",
+                "name": "HDMI-1"
+              },
+              {
+                "value": "0x12",
+                "name": "HDMI-2"
+              },
+              {
+                "value": "0x0F",
+                "name": "DisplayPort-1"
+              },
+              {
+                "value": "0x10",
+                "name": "DisplayPort-2"
+              }
+            ]
+          },
+          {
+            "code": "0xAA",
+            "title": "Screen Orientation (0xAA)",
+            "values": "Values: 0x01, 0x02",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x01",
+                "name": null
+              },
+              {
+                "value": "0x02",
+                "name": null
+              }
+            ]
+          },
+          {
+            "code": "0xAC",
+            "title": "Horizontal Frequency (0xAC)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xAE",
+            "title": "Vertical Frequency (0xAE)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xB2",
+            "title": "Flat Panel Sub-Pixel Layout (0xB2)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xB6",
+            "title": "Display Technology Type (0xB6)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xC6",
+            "title": "Enable Display of \u0027Display Descriptor\u0027 (0xC6)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xC8",
+            "title": "Display Controller Type (0xC8)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xC9",
+            "title": "Display Firmware Level (0xC9)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xD6",
+            "title": "Power Mode (0xD6)",
+            "values": "Values: On (0x01), Off (DPM) (0x04), Off (Hard) (0x05)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x01",
+                "name": "On"
+              },
+              {
+                "value": "0x04",
+                "name": "Off (DPM)"
+              },
+              {
+                "value": "0x05",
+                "name": "Off (Hard)"
+              }
+            ]
+          },
+          {
+            "code": "0xDC",
+            "title": "Display Application (0xDC)",
+            "values": "Values: Standard/Default (0x00), Mixed (0x02), Movie (0x03), Games (0x05)",
+            "hasValues": true,
+            "valueList": [
+              {
+                "value": "0x00",
+                "name": "Standard/Default"
+              },
+              {
+                "value": "0x02",
+                "name": "Mixed"
+              },
+              {
+                "value": "0x03",
+                "name": "Movie"
+              },
+              {
+                "value": "0x05",
+                "name": "Games"
+              }
+            ]
+          },
+          {
+            "code": "0xDF",
+            "title": "VCP Version (0xDF)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          },
+          {
+            "code": "0xFD",
+            "title": "Manufacturer Specific (0xFD)",
+            "values": "Continuous range",
+            "hasValues": true,
+            "valueList": []
+          }
+        ],
+        "supportsBrightness": true,
+        "supportsContrast": true,
+        "supportsColorTemperature": true,
+        "supportsVolume": false,
+        "supportsInputSource": true,
+        "supportsPowerState": true
+      }
+    ],
+    "restore_settings_on_startup": false,
+    "max_compatibility_mode": false,
+    "show_system_tray_icon": true,
+    "show_profile_switcher": true,
+    "show_identify_monitors_button": false,
+    "linked_levels_active": false,
+    "excluded_from_sync_monitor_ids": [],
+    "custom_vcp_mappings": []
+  },
+  "name": "PowerDisplay",
+  "version": "1"
+}
