@@ -1,0 +1,70 @@
+name: Build Custom PowerToys (x64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-x64:
+    runs-on: windows-2025
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK from global.json
+        shell: pwsh
+        run: |
+          $dotnetDir = Join-Path $env:RUNNER_TEMP "dotnet"
+          Invoke-WebRequest -Uri "https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.ps1" -OutFile "dotnet-install.ps1"
+          & ./dotnet-install.ps1 -JsonFile global.json -InstallDir $dotnetDir
+          Remove-Item dotnet-install.ps1 -ErrorAction Ignore
+          "DOTNET_ROOT=$dotnetDir" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_HOST_PATH=$dotnetDir\dotnet.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $dotnetDir | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Setup NuGet
+        uses: nuget/setup-nuget@v2
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup vcpkg
+        shell: pwsh
+        run: |
+          $vsVcpkg = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.Vcpkg -property installationPath
+          if (-not [string]::IsNullOrWhiteSpace($vsVcpkg)) {
+            $vcpkgRoot = Join-Path $vsVcpkg "VC\vcpkg"
+          } elseif ($env:VCPKG_INSTALLATION_ROOT -and (Test-Path $env:VCPKG_INSTALLATION_ROOT)) {
+            $vcpkgRoot = $env:VCPKG_INSTALLATION_ROOT
+          } else {
+            git clone --depth 1 https://github.com/microsoft/vcpkg deps/vcpkg
+            Push-Location deps/vcpkg
+            & ./bootstrap-vcpkg.bat -disableMetrics
+            $vcpkgRoot = $PWD.Path
+            Pop-Location
+          }
+          Write-Host "Using VCPKG_ROOT=$vcpkgRoot"
+          "VCPKG_ROOT=$vcpkgRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Build custom PowerToys (8 modules)
+        shell: pwsh
+        run: |
+          & .\tools\build\build-custom.ps1 -Platform x64 -Configuration Release
+
+      - name: Stage build output
+        shell: pwsh
+        run: |
+          $src = Join-Path $PWD "x64\Release"
+          $dst = Join-Path $PWD "artifact\PowerToys-Custom-x64"
+          New-Item -ItemType Directory -Path $dst -Force | Out-Null
+          & robocopy $src $dst /E /XF *.pdb *.ipdb *.iobj *.lib *.exp *.lastcodeanalysissucceeded /XD *Tests* UnitTests*
+          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+          $global:LASTEXITCODE = 0
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowerToys-Custom-x64
+          path: artifact/PowerToys-Custom-x64
+          retention-days: 14
