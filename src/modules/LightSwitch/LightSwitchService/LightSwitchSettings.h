@@ -49,20 +49,20 @@ inline ScheduleMode FromString(const std::wstring& str)
 
 struct LightSwitchConfig
 {
-    ScheduleMode scheduleMode = ScheduleMode::FixedHours;
+    ScheduleMode scheduleMode = ScheduleMode::SunsetToSunrise;
 
-    std::wstring latitude = L"0.0";
-    std::wstring longitude = L"0.0";
+    std::wstring latitude = L"5";
+    std::wstring longitude = L"115";
 
     // Stored as minutes since midnight
-    int lightTime = 8 * 60; // 08:00 default
-    int darkTime = 20 * 60; // 20:00 default
+    int lightTime = 373;
+    int darkTime = 1084;
 
     int sunrise_offset = 0;
     int sunset_offset = 0;
 
-    bool changeSystem = false;
-    bool changeApps = false;
+    bool changeSystem = true;
+    bool changeApps = true;
 };
 
 enum class SunTimesSaveResult

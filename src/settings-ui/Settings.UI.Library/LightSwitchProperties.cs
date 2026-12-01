@@ -10,20 +10,20 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     {
         public const bool DefaultChangeSystem = true;
         public const bool DefaultChangeApps = true;
-        public const int DefaultLightTime = 480;
-        public const int DefaultDarkTime = 1200;
+        public const int DefaultLightTime = 373;
+        public const int DefaultDarkTime = 1084;
         public const int DefaultSunriseOffset = 0;
         public const int DefaultSunsetOffset = 0;
-        public const string DefaultLatitude = "0.0";
-        public const string DefaultLongitude = "0.0";
-        public const string DefaultScheduleMode = "Off";
+        public const string DefaultLatitude = "5";
+        public const string DefaultLongitude = "115";
+        public const string DefaultScheduleMode = "SunsetToSunrise";
         public const bool DefaultEnableDarkModeProfile = false;
         public const bool DefaultEnableLightModeProfile = false;
         public const string DefaultDarkModeProfile = "";
         public const string DefaultLightModeProfile = "";
         public const int DefaultDarkModeProfileId = 0;
         public const int DefaultLightModeProfileId = 0;
-        public static readonly HotkeySettings DefaultToggleThemeHotkey = new HotkeySettings(true, true, false, true, 0x44); // Ctrl+Win+Shift+D
+        public static readonly HotkeySettings DefaultToggleThemeHotkey = new HotkeySettings(false, false, true, false, 0x44); // Alt+D
 
         public LightSwitchProperties()
         {

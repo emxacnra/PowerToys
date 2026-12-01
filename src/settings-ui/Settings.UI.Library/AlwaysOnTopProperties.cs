@@ -10,16 +10,16 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     // Needs to be kept in sync with src\modules\alwaysontop\AlwaysOnTop\Settings.h
     public class AlwaysOnTopProperties
     {
-        public static readonly HotkeySettings DefaultHotkeyValue = new HotkeySettings(true, true, false, false, 0x54);
-        public static readonly HotkeySettings DefaultIncreaseOpacityHotkeyValue = new HotkeySettings(true, true, false, false, 0xBB);
-        public static readonly HotkeySettings DefaultDecreaseOpacityHotkeyValue = new HotkeySettings(true, true, false, false, 0xBD);
+        public static readonly HotkeySettings DefaultHotkeyValue = new HotkeySettings(true, true, false, false, 0x60);
+        public static readonly HotkeySettings DefaultIncreaseOpacityHotkeyValue = new HotkeySettings(true, true, false, false, 0x6B);
+        public static readonly HotkeySettings DefaultDecreaseOpacityHotkeyValue = new HotkeySettings(true, true, false, false, 0x6D);
         public const bool DefaultFrameEnabled = true;
         public const bool DefaultShowInSystemMenu = false;
-        public const int DefaultFrameThickness = 4;
+        public const int DefaultFrameThickness = 5;
         public const string DefaultFrameColor = "#0099cc";
         public const bool DefaultFrameAccentColor = true;
-        public const int DefaultFrameOpacity = 100;
-        public const bool DefaultSoundEnabled = true;
+        public const int DefaultFrameOpacity = 50;
+        public const bool DefaultSoundEnabled = false;
         public const bool DefaultDoNotActivateOnGameMode = true;
         public const bool DefaultRoundCornersEnabled = true;
 

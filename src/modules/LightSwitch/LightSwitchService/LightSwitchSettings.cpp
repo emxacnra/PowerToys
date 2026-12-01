@@ -162,7 +162,7 @@ namespace
         // Match LightSwitchProperties in Settings UI and the module's hotkey defaults.
         const LightSwitchConfig defaults;
         PowerToysSettings::PowerToyValues values(L"LightSwitch", L"LightSwitch");
-        values.add_property(L"scheduleMode", L"Off");
+        values.add_property(L"scheduleMode", L"SunsetToSunrise");
         values.add_property(L"changeSystem", true);
         values.add_property(L"changeApps", true);
         values.add_property(L"lightTime", defaults.lightTime);
@@ -171,7 +171,7 @@ namespace
         values.add_property(L"longitude", defaults.longitude);
         values.add_property(L"sunrise_offset", defaults.sunrise_offset);
         values.add_property(L"sunset_offset", defaults.sunset_offset);
-        values.add_property(L"toggle-theme-hotkey", PowerToysSettings::HotkeyObject::from_settings(true, true, false, true, 'D').get_json());
+        values.add_property(L"toggle-theme-hotkey", PowerToysSettings::HotkeyObject::from_settings(false, false, true, false, 'D').get_json());
         values.add_property(L"enableDarkModeProfile", false);
         values.add_property(L"enableLightModeProfile", false);
         values.add_property(L"darkModeProfile", L"");

@@ -54,15 +54,15 @@ namespace Microsoft.PowerToys.Settings.UI.Library
 
         public FindMyMouseProperties()
         {
-            ActivationMethod = new IntProperty(0);
+            ActivationMethod = new IntProperty(2);
             IncludeWinKey = new BoolProperty(false);
             ActivationShortcut = DefaultActivationShortcut;
             DoNotActivateOnGameMode = new BoolProperty(true);
             BackgroundColor = new StringProperty("#80000000"); // ARGB (#AARRGGBB)
             SpotlightColor = new StringProperty("#80FFFFFF");
             SpotlightRadius = new IntProperty(100);
-            AnimationDurationMs = new IntProperty(500);
-            SpotlightInitialZoom = new IntProperty(9);
+            AnimationDurationMs = new IntProperty(50);
+            SpotlightInitialZoom = new IntProperty(10);
             ExcludedApps = new StringProperty();
             ShakingMinimumDistance = new IntProperty(1000);
             ShakingIntervalMs = new IntProperty(1000);

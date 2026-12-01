@@ -52,10 +52,10 @@ struct Settings
     bool quickLayoutSwitch = true;
     bool flashZonesOnQuickSwitch = true;
     bool use_cursorpos_editor_startupscreen = true;
-    bool showZonesOnAllMonitors = false;
+    bool showZonesOnAllMonitors = true;
     bool spanZonesAcrossMonitors = false;
-    bool makeDraggedWindowTransparent = true;
-    bool systemTheme = true;
+    bool makeDraggedWindowTransparent = false;
+    bool systemTheme = false;
     bool showZoneNumber = true;
     bool allowSnapChildWindows = false;
     bool disableRoundCorners = false;
@@ -63,7 +63,7 @@ struct Settings
     std::wstring zoneBorderColor = L"#FFFFFF";
     std::wstring zoneHighlightColor = L"#008CFF";
     std::wstring zoneNumberColor = L"#000000";
-    int zoneHighlightOpacity = 50;
+    int zoneHighlightOpacity = 20;
     bool layoutNameLabelEnabled = true;
     LayoutNameLabelPlacement layoutNameLabelPlacement = LayoutNameLabelPlacement::TopCenter;
     std::wstring layoutNameLabelTextColor = L"#FFFFFF";
@@ -72,7 +72,7 @@ struct Settings
     int layoutNameLabelPadding = 12;
     int layoutNameLabelDuration = 1500; // milliseconds
     OverlappingZonesAlgorithm overlappingZonesAlgorithm = OverlappingZonesAlgorithm::Smallest;
-    PowerToysSettings::HotkeyObject editorHotkey = PowerToysSettings::HotkeyObject::from_settings(true, false, false, true, VK_OEM_3);
+    PowerToysSettings::HotkeyObject editorHotkey = PowerToysSettings::HotkeyObject::from_settings(true, false, false, true, VK_TAB);
     bool windowSwitching = true;
     PowerToysSettings::HotkeyObject nextTabHotkey = PowerToysSettings::HotkeyObject::from_settings(true, false, false, false, VK_NEXT);
     PowerToysSettings::HotkeyObject prevTabHotkey = PowerToysSettings::HotkeyObject::from_settings(true, false, false, false, VK_PRIOR);

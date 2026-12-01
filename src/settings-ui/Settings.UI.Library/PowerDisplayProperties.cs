@@ -16,19 +16,19 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         private List<CustomVcpValueMapping> _customVcpMappings = new List<CustomVcpValueMapping>();
 
         [CmdConfigureIgnore]
-        public HotkeySettings DefaultActivationShortcut => new HotkeySettings(true, true, false, true, 0x50); // Win+Ctrl+Shift+P (win, ctrl, alt, shift, code)
+        public HotkeySettings DefaultActivationShortcut => new HotkeySettings(true, false, false, false, 0xC0); // Win+~ (win, ctrl, alt, shift, code)
 
         public PowerDisplayProperties()
         {
             ActivationShortcut = DefaultActivationShortcut;
-            MonitorRefreshDelay = 5;
-            MouseWheelIncrement = 5;
-            MouseWheelControlMode = MouseWheelControlMode.Disabled;
+            MonitorRefreshDelay = 1;
+            MouseWheelIncrement = 2;
+            MouseWheelControlMode = MouseWheelControlMode.AllDisplays;
             Monitors = new List<MonitorInfo>();
             RestoreSettingsOnStartup = false;
             ShowSystemTrayIcon = true;
             ShowProfileSwitcher = true;
-            ShowIdentifyMonitorsButton = true;
+            ShowIdentifyMonitorsButton = false;
             MaxCompatibilityMode = false;
             LinkedLevelsActive = false;
             ExcludedFromSyncMonitorIds = new List<string>();

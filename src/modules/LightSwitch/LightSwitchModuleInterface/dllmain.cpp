@@ -113,7 +113,7 @@ private:
     std::thread m_toggle_thread;
     std::atomic<bool> m_toggle_thread_running{ false };
 
-    Hotkey m_toggle_theme_hotkey = { .win = true, .ctrl = true, .shift = true, .alt = false, .key = 'D' };
+    Hotkey m_toggle_theme_hotkey = { .win = false, .ctrl = false, .shift = false, .alt = true, .key = 'D' };
 
     void init_settings();
     bool EnsureServiceRunningLocked();

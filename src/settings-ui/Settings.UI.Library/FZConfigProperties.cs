@@ -12,12 +12,12 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     public class FZConfigProperties
     {
         // in reality, this file needs to be kept in sync currently with src\modules\fancyzones\lib\Settings.h
-        public const int VkOem3 = 0xc0;
+        public const int VkTab = 0x09;
         public const int VkNext = 0x22;
         public const int VkPrior = 0x21;
         public const int VkX = 0x58;
 
-        public static readonly HotkeySettings DefaultEditorHotkeyValue = new HotkeySettings(true, false, false, true, VkOem3);
+        public static readonly HotkeySettings DefaultEditorHotkeyValue = new HotkeySettings(true, false, false, true, VkTab);
         public static readonly HotkeySettings DefaultNextTabHotkeyValue = new HotkeySettings(true, false, false, false, VkNext);
         public static readonly HotkeySettings DefaultPrevTabHotkeyValue = new HotkeySettings(true, false, false, false, VkPrior);
         public static readonly HotkeySettings DefaultMonitorRotationHotkeyValue = new HotkeySettings(false, false, true, false, VkX);
@@ -40,10 +40,10 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             FancyzonesQuickLayoutSwitch = new BoolProperty(ConfigDefaults.DefaultFancyzonesQuickLayoutSwitch);
             FancyzonesFlashZonesOnQuickSwitch = new BoolProperty(ConfigDefaults.DefaultFancyzonesFlashZonesOnQuickSwitch);
             UseCursorposEditorStartupscreen = new BoolProperty(ConfigDefaults.DefaultUseCursorposEditorStartupscreen);
-            FancyzonesShowOnAllMonitors = new BoolProperty();
+            FancyzonesShowOnAllMonitors = new BoolProperty(true);
             FancyzonesSpanZonesAcrossMonitors = new BoolProperty();
             FancyzonesZoneHighlightColor = new StringProperty(ConfigDefaults.DefaultFancyZonesZoneHighlightColor);
-            FancyzonesHighlightOpacity = new IntProperty(50);
+            FancyzonesHighlightOpacity = new IntProperty(20);
             FancyzonesLayoutNameLabelEnabled = new BoolProperty(true);
             FancyzonesLayoutNameLabelPlacement = new IntProperty(1); // TopCenter
             FancyzonesLayoutNameLabelTextColor = new StringProperty("#FFFFFF");
@@ -65,7 +65,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             FancyzonesInActiveColor = new StringProperty(ConfigDefaults.DefaultFancyZonesInActiveColor);
             FancyzonesBorderColor = new StringProperty(ConfigDefaults.DefaultFancyzonesBorderColor);
             FancyzonesNumberColor = new StringProperty(ConfigDefaults.DefaultFancyzonesNumberColor);
-            FancyzonesSystemTheme = new BoolProperty(true);
+            FancyzonesSystemTheme = new BoolProperty(false);
             FancyzonesShowZoneNumber = new BoolProperty(true);
         }
 
