@@ -419,7 +419,7 @@
                                                             Visibility="{x:Bind helpers:VisibilityConverter.BoolToVisibility(ShowInputSource), Mode=OneWay}">
                                                             <Button.Flyout>
                                                                 <Flyout
-                                                                    Opened="Flyout_Opened"
+                                                                    Opened="InputSourceFlyout_Opened"
                                                                     Placement="BottomEdgeAlignedRight"
                                                                     ShouldConstrainToRootBounds="False">
                                                                     <ListView
@@ -429,11 +429,16 @@
                                                                         SelectionChanged="{x:Bind HandleInputSourceSelectionChanged}"
                                                                         SelectionMode="Single">
                                                                         <ListView.Header>
-                                                                            <TextBlock
-                                                                                x:Uid="InputSourceHeader"
-                                                                                Margin="{StaticResource FlyoutListHeaderMargin}"
-                                                                                FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
-                                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                                            <StackPanel Margin="{StaticResource FlyoutListHeaderMargin}" Spacing="2">
+                                                                                <TextBlock
+                                                                                    x:Uid="InputSourceHeader"
+                                                                                    FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
+                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                                                <TextBlock
+                                                                                    FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
+                                                                                    FontWeight="SemiBold"
+                                                                                    Text="{x:Bind CurrentInputSourceName, Mode=OneWay}" />
+                                                                            </StackPanel>
                                                                         </ListView.Header>
                                                                         <ListView.ItemTemplate>
                                                                             <DataTemplate x:DataType="vm:InputSourceItem">

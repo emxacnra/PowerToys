@@ -1,1 +1,66 @@
-{"properties":{"hotkey":{"value":{"win":true,"ctrl":true,"alt":false,"shift":false,"code":96,"key":""}},"increase-opacity-hotkey":{"value":{"win":true,"ctrl":true,"alt":false,"shift":false,"code":107,"key":""}},"decrease-opacity-hotkey":{"value":{"win":true,"ctrl":true,"alt":false,"shift":false,"code":109,"key":""}},"frame-enabled":{"value":true},"show-in-system-menu":{"value":false},"frame-thickness":{"value":5},"frame-color":{"value":"#0099cc"},"frame-opacity":{"value":50},"frame-accent-color":{"value":true},"sound-enabled":{"value":false},"do-not-activate-on-game-mode":{"value":true},"excluded-apps":{"value":""},"round-corners-enabled":{"value":true}},"name":"AlwaysOnTop","version":"1.0"}
+﻿{
+    "properties":  {
+                       "hotkey":  {
+                                      "value":  {
+                                                    "win":  true,
+                                                    "ctrl":  true,
+                                                    "alt":  false,
+                                                    "shift":  false,
+                                                    "code":  96,
+                                                    "key":  ""
+                                                }
+                                  },
+                       "increase-opacity-hotkey":  {
+                                                       "value":  {
+                                                                     "win":  true,
+                                                                     "ctrl":  true,
+                                                                     "alt":  false,
+                                                                     "shift":  false,
+                                                                     "code":  38,
+                                                                     "key":  ""
+                                                                 }
+                                                   },
+                       "decrease-opacity-hotkey":  {
+                                                       "value":  {
+                                                                     "win":  true,
+                                                                     "ctrl":  true,
+                                                                     "alt":  false,
+                                                                     "shift":  false,
+                                                                     "code":  40,
+                                                                     "key":  ""
+                                                                 }
+                                                   },
+                       "frame-enabled":  {
+                                             "value":  true
+                                         },
+                       "show-in-system-menu":  {
+                                                   "value":  false
+                                               },
+                       "frame-thickness":  {
+                                               "value":  5
+                                           },
+                       "frame-color":  {
+                                           "value":  "#0099cc"
+                                       },
+                       "frame-opacity":  {
+                                             "value":  50
+                                         },
+                       "frame-accent-color":  {
+                                                  "value":  true
+                                              },
+                       "sound-enabled":  {
+                                             "value":  false
+                                         },
+                       "do-not-activate-on-game-mode":  {
+                                                            "value":  true
+                                                        },
+                       "excluded-apps":  {
+                                             "value":  ""
+                                         },
+                       "round-corners-enabled":  {
+                                                     "value":  true
+                                                 }
+                   },
+    "name":  "AlwaysOnTop",
+    "version":  "1.0"
+}

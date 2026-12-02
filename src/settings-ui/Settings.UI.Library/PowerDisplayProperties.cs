@@ -19,10 +19,10 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         public HotkeySettings DefaultActivationShortcut => new HotkeySettings(true, false, false, false, 0xC0); // Win+~ (win, ctrl, alt, shift, code)
 
         [CmdConfigureIgnore]
-        public HotkeySettings DefaultIncreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x26); // Win+Ctrl+Up
+        public HotkeySettings DefaultIncreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x6B); // Win+Ctrl+Numpad+
 
         [CmdConfigureIgnore]
-        public HotkeySettings DefaultDecreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x28); // Win+Ctrl+Down
+        public HotkeySettings DefaultDecreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x6D); // Win+Ctrl+Numpad-
 
         [CmdConfigureIgnore]
         public HotkeySettings DefaultCycleInputSourceShortcut => new HotkeySettings(true, true, false, false, 0x49); // Win+Ctrl+I

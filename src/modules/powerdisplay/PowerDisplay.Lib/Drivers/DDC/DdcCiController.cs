@@ -557,7 +557,7 @@ namespace PowerDisplay.Common.Drivers.DDC
         {
             if (TryGetVcpFeature(handle, VcpCodeInputSource, monitor.Id, out uint current, out uint _))
             {
-                monitor.CurrentInputSource = (int)current;
+                monitor.CurrentInputSource = (int)(current & 0xFF);
                 monitor.ReadValues |= MonitorReadFlags.InputSource;
             }
         }
@@ -917,7 +917,21 @@ namespace PowerDisplay.Common.Drivers.DDC
                             return MonitorOperationResult.Success();
                         }
 
+                        var firstError = Marshal.GetLastWin32Error();
+                        System.Threading.Thread.Sleep(50);
+
+                        if (SetVCPFeature(monitor.Handle, vcpCode, (uint)value))
+                        {
+                            RefreshKnownGoodAfterWrite(monitor, vcpCode, value);
+                            return MonitorOperationResult.Success();
+                        }
+
                         var lastError = Marshal.GetLastWin32Error();
+                        if (lastError == 0)
+                        {
+                            lastError = firstError;
+                        }
+
                         return MonitorOperationResult.Failure($"Failed to set VCP 0x{vcpCode:X2}", lastError);
                     }
                     catch (Exception ex)

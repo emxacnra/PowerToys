@@ -125,14 +125,34 @@ public partial class MainViewModel
             }
         }
 
-        if (target == null || target.AvailableInputSources is not { Count: > 1 } sources)
+        if (target == null)
+        {
+            Logger.LogWarning("[Hotkey] No monitor with multiple input sources available to cycle");
+            return;
+        }
+
+        await target.RefreshCurrentInputSourceAsync();
+
+        var sources = new List<InputSourceItem>();
+        if (target.AvailableInputSources != null)
+        {
+            foreach (var item in target.AvailableInputSources)
+            {
+                if (item.Value >= 0)
+                {
+                    sources.Add(item);
+                }
+            }
+        }
+
+        if (sources.Count <= 1)
         {
             Logger.LogWarning("[Hotkey] No monitor with multiple input sources available to cycle");
             return;
         }
 
         var currentIndex = sources.FindIndex(s => s.Value == target.CurrentInputSource);
-        if (currentIndex < 0 && _lastCycledInputSourceIndex.TryGetValue(target.Id, out var prevIndex))
+        if (currentIndex < 0 && _lastCycledInputSourceIndex.TryGetValue(target.Id, out var prevIndex) && prevIndex < sources.Count)
         {
             currentIndex = prevIndex;
         }

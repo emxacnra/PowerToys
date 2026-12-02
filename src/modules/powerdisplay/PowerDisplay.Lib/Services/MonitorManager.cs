@@ -332,6 +332,37 @@ namespace PowerDisplay.Common.Services
                 cancellationToken);
 
         /// <summary>
+        /// Query live input source (VCP 0x60) from a DDC/CI monitor and update its cached value.
+        /// </summary>
+        public async Task<int?> GetInputSourceAsync(string monitorId, CancellationToken cancellationToken = default)
+        {
+            var monitor = GetMonitor(monitorId);
+            if (monitor == null || GetControllerForMonitor(monitor) is not IDdcController ddcController)
+            {
+                return null;
+            }
+
+            try
+            {
+                var result = await ddcController.GetInputSourceAsync(monitor, cancellationToken);
+                if (!result.IsValid)
+                {
+                    return null;
+                }
+
+                var normalized = result.Current & 0xFF;
+                monitor.CurrentInputSource = normalized;
+                monitor.ReadValues |= MonitorReadFlags.InputSource;
+                return normalized;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError($"[MonitorManager] GetInputSourceAsync failed for {monitorId}: {ex.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>
         /// Set power state for a monitor using VCP 0xD6 (DDC/CI controllers only; returns Failure on others).
         /// Note: Setting any state other than On (0x01) will turn off the display.
         /// </summary>

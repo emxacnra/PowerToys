@@ -259,7 +259,7 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
         ShowContrast = monitor.SupportsContrast;
         ShowVolume = monitor.SupportsVolume;
         ShowInputSource = monitor.SupportsInputSource;
-        IsRefreshRateEnabled = true;
+        IsRefreshRateEnabled = false;
         UpdateRefreshRateOptions();
         _showPowerState = false;
         _showColorTemperature = false;
@@ -744,14 +744,39 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
             return;
         }
 
-        _availableInputSources = supportedSources.Select(value => new InputSourceItem
+        var items = new List<InputSourceItem>
+        {
+            new InputSourceItem
+            {
+                Value = -1,
+                Name = "Auto (Detect current)",
+                SelectionVisibility = Visibility.Collapsed,
+                MonitorId = _monitor.Id,
+            },
+        };
+
+        items.AddRange(supportedSources.Select(value => new InputSourceItem
         {
             Value = value,
             Name = Common.Utils.VcpNames.GetValueName(0x60, value, _mainViewModel?.CustomVcpMappings, _monitor.Id) ?? $"Source 0x{value:X2}",
             SelectionVisibility = value == _monitor.CurrentInputSource ? Visibility.Visible : Visibility.Collapsed,
             MonitorId = _monitor.Id,
-        }).ToList();
+        }));
 
+        if (_monitor.CurrentInputSource > 0 && !supportedSources.Contains(_monitor.CurrentInputSource))
+        {
+            var detectedName = Common.Utils.VcpNames.GetValueName(0x60, _monitor.CurrentInputSource, _mainViewModel?.CustomVcpMappings, _monitor.Id)
+                ?? $"Detected (0x{_monitor.CurrentInputSource:X2})";
+            items.Add(new InputSourceItem
+            {
+                Value = _monitor.CurrentInputSource,
+                Name = detectedName,
+                SelectionVisibility = Visibility.Visible,
+                MonitorId = _monitor.Id,
+            });
+        }
+
+        _availableInputSources = items;
         OnPropertyChanged(nameof(AvailableInputSources));
     }
 
@@ -783,21 +808,56 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>
-    /// Set input source for this monitor
+    /// Auto-detect and refresh the live input source from the monitor via DDC/CI VCP 0x60.
     /// </summary>
-    public async Task SetInputSourceAsync(int inputSource)
+    public async Task RefreshCurrentInputSourceAsync()
     {
-        if (!IsDiscreteValueSupported(0x60, inputSource))
+        if (!SupportsInputSource)
         {
             return;
         }
 
         try
         {
+            var detected = await _monitorManager.GetInputSourceAsync(Id);
+            if (detected.HasValue)
+            {
+                Logger.LogInfo($"[{Id}] Auto-detected input source: {CurrentInputSourceName} (0x{detected.Value:X2})");
+                OnPropertyChanged(nameof(CurrentInputSource));
+                OnPropertyChanged(nameof(CurrentInputSourceName));
+                RefreshAvailableInputSources();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError($"[{Id}] Exception detecting input source: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Set input source for this monitor
+    /// </summary>
+    public async Task SetInputSourceAsync(int inputSource)
+    {
+        if (inputSource == -1)
+        {
+            await RefreshCurrentInputSourceAsync();
+            return;
+        }
+
+        if (!SupportsInputSource || (!IsDiscreteValueSupported(0x60, inputSource) && inputSource != _monitor.CurrentInputSource))
+        {
+            return;
+        }
+
+        try
+        {
+            Logger.LogInfo($"[{Id}] Setting input source to 0x{inputSource:X2}");
             var result = await _monitorManager.SetInputSourceAsync(Id, inputSource);
 
             if (result.IsSuccess)
             {
+                Logger.LogInfo($"[{Id}] Input source set to 0x{inputSource:X2} ({CurrentInputSourceName})");
                 OnPropertyChanged(nameof(CurrentInputSource));
                 OnPropertyChanged(nameof(CurrentInputSourceName));
                 RefreshAvailableInputSources();
@@ -1073,6 +1133,7 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
         }
 
         await SetInputSourceAsync(item.Value);
+        listView.SelectedItem = null;
     }
 
     public async void HandlePowerStateSelectionChanged(object sender, SelectionChangedEventArgs e)

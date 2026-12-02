@@ -547,6 +547,18 @@ namespace PowerDisplay
         /// Flyout opened event handler - sets focus to the first focusable element inside the flyout.
         /// This enables keyboard navigation when the flyout opens.
         /// </summary>
+        private void InputSourceFlyout_Opened(object sender, object e)
+        {
+            Flyout_Opened(sender, e);
+
+            if (sender is Flyout flyout &&
+                flyout.Target is FrameworkElement target &&
+                target.DataContext is MonitorViewModel monitorVm)
+            {
+                _ = monitorVm.RefreshCurrentInputSourceAsync();
+            }
+        }
+
         private void Flyout_Opened(object sender, object e)
         {
             if (sender is Flyout flyout && flyout.Content is FrameworkElement content)

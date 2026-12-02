@@ -601,7 +601,7 @@ public partial class MainViewModel
             EnableInputSource = vm.VcpCapabilitiesInfo?.SupportedVcpCodes.ContainsKey(0x60) ?? false,
             EnableColorTemperature = false,
             EnablePowerState = false,
-            EnableRefreshRate = true,
+            EnableRefreshRate = false,
 
             // Monitor number for display name formatting
             MonitorNumber = vm.MonitorNumber,

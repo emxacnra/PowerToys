@@ -67,6 +67,7 @@ namespace PowerDisplay.Helpers
         private bool _mouseWheelListenerConstructionFailed;
         private bool _sampleDispatchFailureLogged;
         private bool _boundsFailureLogged;
+        private bool _isTrayIconAdded;
 
         /// <summary>
         /// Raised on the UI thread with the signed number of complete wheel notches delivered over
@@ -151,6 +152,12 @@ namespace PowerDisplay.Helpers
                     }
                 }
 
+                if (_isTrayIconAdded && _trayIconData is not null)
+                {
+                    EnsureMouseWheelListener();
+                    return;
+                }
+
                 var d = (NOTIFYICONDATAW)_trayIconData;
 
                 // Add the notification icon
@@ -163,8 +170,11 @@ namespace PowerDisplay.Helpers
                         // Reset _trayIconData to allow retry via WM_WINDOWPOSCHANGING or WM_TASKBAR_RESTART
                         Logger.LogWarning("[TrayIcon] Shell_NotifyIcon(NIM_ADD) failed, will retry later");
                         _trayIconData = null;
+                        _isTrayIconAdded = false;
                         return;
                     }
+
+                    _isTrayIconAdded = true;
                 }
 
                 if (_popupMenu == 0)
@@ -186,6 +196,7 @@ namespace PowerDisplay.Helpers
         {
             DisposeMouseWheelListener();
             InvalidateMouseWheelHover(disarm: false);
+            _isTrayIconAdded = false;
 
             if (_trayIconData is not null)
             {
@@ -557,6 +568,7 @@ namespace PowerDisplay.Helpers
                     {
                         // Handle the case where explorer.exe restarts.
                         // Even if we created it before, do it again
+                        _isTrayIconAdded = false;
                         SetupTrayIcon();
                     }
                     else if (uMsg == WmTrayIcon)
