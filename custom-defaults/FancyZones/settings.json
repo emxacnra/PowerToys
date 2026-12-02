@@ -1,7 +1,7 @@
 ﻿{
     "properties":  {
                        "fancyzones_shiftDrag":  {
-                                                    "value":  false
+                                                    "value":  true
                                                 },
                        "fancyzones_mouseSwitch":  {
                                                       "value":  true

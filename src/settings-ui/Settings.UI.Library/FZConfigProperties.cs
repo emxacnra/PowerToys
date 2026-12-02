@@ -24,7 +24,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
 
         public FZConfigProperties()
         {
-            FancyzonesShiftDrag = new BoolProperty(false);
+            FancyzonesShiftDrag = new BoolProperty(true);
             FancyzonesOverrideSnapHotkeys = new BoolProperty();
             FancyzonesMouseSwitch = new BoolProperty(true);
             FancyzonesMouseMiddleClickSpanningMultipleZones = new BoolProperty();

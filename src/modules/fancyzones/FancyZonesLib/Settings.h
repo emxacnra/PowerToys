@@ -36,7 +36,7 @@ enum struct LayoutNameLabelPlacement : int
 struct Settings
 {
     // The values specified here are the defaults.
-    bool shiftDrag = false;
+    bool shiftDrag = true;
     bool mouseSwitch = true;
     bool mouseMiddleClickSpanningMultipleZones = false;
     bool mouseWheelLayoutSwitch = false;
