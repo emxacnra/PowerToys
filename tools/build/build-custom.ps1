@@ -93,14 +93,22 @@ if ($BuildInstaller) {
         }
     }
 
-    RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysInstallerVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true' $Platform $Configuration
+    Write-Host "[BUILD-CUSTOM] Harvesting installer file components..."
+    & (Join-Path $repoRoot 'installer\PowerToysSetupVNext\generateAllFileComponents.ps1') -platform $Platform
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-    $userSetupDir = Join-Path $repoRoot "installer\PowerToysSetupVNext\$Platform\$Configuration\UserSetup"
-    $msiEnUsDir = Join-Path $userSetupDir 'en-us'
-    if (Test-Path $msiEnUsDir) {
-        Get-ChildItem -Path $msiEnUsDir -Filter *.msi | Move-Item -Destination $userSetupDir -Force
+    try {
+        RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysInstallerVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true /p:RunBuildEvents=false' $Platform $Configuration
+
+        $userSetupDir = Join-Path $repoRoot "installer\PowerToysSetupVNext\$Platform\$Configuration\UserSetup"
+        $msiEnUsDir = Join-Path $userSetupDir 'en-us'
+        if (Test-Path $msiEnUsDir) {
+            Get-ChildItem -Path $msiEnUsDir -Filter *.msi | Move-Item -Destination $userSetupDir -Force
+        }
+
+        RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysBootstrapperVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true /p:RunBuildEvents=false' $Platform $Configuration
+    } finally {
+        & git -C $repoRoot checkout -- installer/PowerToysSetupVNext/*.wxs
     }
-
-    RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysBootstrapperVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true' $Platform $Configuration
     Write-Host "[BUILD-CUSTOM] Installer build completed."
 }
