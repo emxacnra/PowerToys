@@ -6220,13 +6220,13 @@ The break timer font matches the text font.</value>
   <data name="PowerDisplay_CycleInputSourceShortcut.Description" xml:space="preserve">
     <value>Cycle the input source (HDMI, DisplayPort, etc.) of the monitor under your mouse cursor</value>
   </data>
-  <data name="PowerDisplay_IncreaseBrightnessShortcut" xml:space="preserve">
+  <data name="PowerDisplay_IncreaseBrightnessHotkey" xml:space="preserve">
     <value>Increase brightness</value>
   </data>
-  <data name="PowerDisplay_DecreaseBrightnessShortcut" xml:space="preserve">
+  <data name="PowerDisplay_DecreaseBrightnessHotkey" xml:space="preserve">
     <value>Decrease brightness</value>
   </data>
-  <data name="PowerDisplay_CycleInputSourceShortcut" xml:space="preserve">
+  <data name="PowerDisplay_CycleInputSourceHotkey" xml:space="preserve">
     <value>Switch monitor input source</value>
   </data>
   <data name="PowerDisplay_LaunchButtonControl.Header" xml:space="preserve">

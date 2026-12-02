@@ -52,15 +52,15 @@ namespace Microsoft.PowerToys.Settings.UI.Library
                 new HotkeyAccessor(
                     () => Properties.IncreaseBrightnessShortcut,
                     value => Properties.IncreaseBrightnessShortcut = value ?? Properties.DefaultIncreaseBrightnessShortcut,
-                    "PowerDisplay_IncreaseBrightnessShortcut"),
+                    "PowerDisplay_IncreaseBrightnessHotkey"),
                 new HotkeyAccessor(
                     () => Properties.DecreaseBrightnessShortcut,
                     value => Properties.DecreaseBrightnessShortcut = value ?? Properties.DefaultDecreaseBrightnessShortcut,
-                    "PowerDisplay_DecreaseBrightnessShortcut"),
+                    "PowerDisplay_DecreaseBrightnessHotkey"),
                 new HotkeyAccessor(
                     () => Properties.CycleInputSourceShortcut,
                     value => Properties.CycleInputSourceShortcut = value ?? Properties.DefaultCycleInputSourceShortcut,
-                    "PowerDisplay_CycleInputSourceShortcut"),
+                    "PowerDisplay_CycleInputSourceHotkey"),
             };
 
             return hotkeyAccessors.ToArray();
