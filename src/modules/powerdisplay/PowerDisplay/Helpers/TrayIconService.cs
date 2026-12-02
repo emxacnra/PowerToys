@@ -158,7 +158,10 @@ namespace PowerDisplay.Helpers
                     return;
                 }
 
-                var d = (NOTIFYICONDATAW)_trayIconData;
+                if (_trayIconData is not NOTIFYICONDATAW d)
+                {
+                    return;
+                }
 
                 // Add the notification icon
                 unsafe
