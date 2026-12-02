@@ -6196,6 +6196,39 @@ The break timer font matches the text font.</value>
     <value>Activation shortcut</value>
     <comment>Header for the PowerDisplay activation shortcut setting</comment>
   </data>
+  <data name="PowerDisplay_IncreaseBrightnessShortcut.Header" xml:space="preserve">
+    <value>Increase brightness shortcut</value>
+  </data>
+  <data name="PowerDisplay_IncreaseBrightnessShortcut.Description" xml:space="preserve">
+    <value>Increase monitor brightness using a keyboard shortcut</value>
+  </data>
+  <data name="PowerDisplay_DecreaseBrightnessShortcut.Header" xml:space="preserve">
+    <value>Decrease brightness shortcut</value>
+  </data>
+  <data name="PowerDisplay_DecreaseBrightnessShortcut.Description" xml:space="preserve">
+    <value>Decrease monitor brightness using a keyboard shortcut</value>
+  </data>
+  <data name="PowerDisplay_BrightnessShortcutIncrement.Header" xml:space="preserve">
+    <value>Brightness shortcut step</value>
+  </data>
+  <data name="PowerDisplay_BrightnessShortcutIncrement.Description" xml:space="preserve">
+    <value>How much brightness changes each time the increase or decrease brightness shortcut is pressed</value>
+  </data>
+  <data name="PowerDisplay_CycleInputSourceShortcut.Header" xml:space="preserve">
+    <value>Switch monitor input source shortcut</value>
+  </data>
+  <data name="PowerDisplay_CycleInputSourceShortcut.Description" xml:space="preserve">
+    <value>Cycle the input source (HDMI, DisplayPort, etc.) of the monitor under your mouse cursor</value>
+  </data>
+  <data name="PowerDisplay_IncreaseBrightnessShortcut" xml:space="preserve">
+    <value>Increase brightness</value>
+  </data>
+  <data name="PowerDisplay_DecreaseBrightnessShortcut" xml:space="preserve">
+    <value>Decrease brightness</value>
+  </data>
+  <data name="PowerDisplay_CycleInputSourceShortcut" xml:space="preserve">
+    <value>Switch monitor input source</value>
+  </data>
   <data name="PowerDisplay_LaunchButtonControl.Header" xml:space="preserve">
     <value>Open Power Display</value>
     <comment>{Locked="Power Display"}</comment>

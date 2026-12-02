@@ -49,6 +49,18 @@ namespace Microsoft.PowerToys.Settings.UI.Library
                     () => Properties.ActivationShortcut,
                     value => Properties.ActivationShortcut = value ?? Properties.DefaultActivationShortcut,
                     "Activation_Shortcut"),
+                new HotkeyAccessor(
+                    () => Properties.IncreaseBrightnessShortcut,
+                    value => Properties.IncreaseBrightnessShortcut = value ?? Properties.DefaultIncreaseBrightnessShortcut,
+                    "PowerDisplay_IncreaseBrightnessShortcut"),
+                new HotkeyAccessor(
+                    () => Properties.DecreaseBrightnessShortcut,
+                    value => Properties.DecreaseBrightnessShortcut = value ?? Properties.DefaultDecreaseBrightnessShortcut,
+                    "PowerDisplay_DecreaseBrightnessShortcut"),
+                new HotkeyAccessor(
+                    () => Properties.CycleInputSourceShortcut,
+                    value => Properties.CycleInputSourceShortcut = value ?? Properties.DefaultCycleInputSourceShortcut,
+                    "PowerDisplay_CycleInputSourceShortcut"),
             };
 
             return hotkeyAccessors.ToArray();

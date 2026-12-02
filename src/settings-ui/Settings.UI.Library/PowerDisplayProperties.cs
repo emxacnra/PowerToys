@@ -18,9 +18,22 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         [CmdConfigureIgnore]
         public HotkeySettings DefaultActivationShortcut => new HotkeySettings(true, false, false, false, 0xC0); // Win+~ (win, ctrl, alt, shift, code)
 
+        [CmdConfigureIgnore]
+        public HotkeySettings DefaultIncreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x26); // Win+Ctrl+Up
+
+        [CmdConfigureIgnore]
+        public HotkeySettings DefaultDecreaseBrightnessShortcut => new HotkeySettings(true, true, false, false, 0x28); // Win+Ctrl+Down
+
+        [CmdConfigureIgnore]
+        public HotkeySettings DefaultCycleInputSourceShortcut => new HotkeySettings(true, true, false, false, 0x49); // Win+Ctrl+I
+
         public PowerDisplayProperties()
         {
             ActivationShortcut = DefaultActivationShortcut;
+            IncreaseBrightnessShortcut = DefaultIncreaseBrightnessShortcut;
+            DecreaseBrightnessShortcut = DefaultDecreaseBrightnessShortcut;
+            CycleInputSourceShortcut = DefaultCycleInputSourceShortcut;
+            BrightnessShortcutIncrement = 5;
             MonitorRefreshDelay = 1;
             MouseWheelIncrement = 2;
             MouseWheelControlMode = MouseWheelControlMode.AllDisplays;
@@ -39,6 +52,9 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         }
 
         private HotkeySettings _activationShortcut;
+        private HotkeySettings _increaseBrightnessShortcut;
+        private HotkeySettings _decreaseBrightnessShortcut;
+        private HotkeySettings _cycleInputSourceShortcut;
 
         [JsonPropertyName("activation_shortcut")]
         public HotkeySettings ActivationShortcut
@@ -46,6 +62,30 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             get => _activationShortcut ?? DefaultActivationShortcut;
             set => _activationShortcut = value;
         }
+
+        [JsonPropertyName("increase_brightness_shortcut")]
+        public HotkeySettings IncreaseBrightnessShortcut
+        {
+            get => _increaseBrightnessShortcut ?? DefaultIncreaseBrightnessShortcut;
+            set => _increaseBrightnessShortcut = value;
+        }
+
+        [JsonPropertyName("decrease_brightness_shortcut")]
+        public HotkeySettings DecreaseBrightnessShortcut
+        {
+            get => _decreaseBrightnessShortcut ?? DefaultDecreaseBrightnessShortcut;
+            set => _decreaseBrightnessShortcut = value;
+        }
+
+        [JsonPropertyName("cycle_input_source_shortcut")]
+        public HotkeySettings CycleInputSourceShortcut
+        {
+            get => _cycleInputSourceShortcut ?? DefaultCycleInputSourceShortcut;
+            set => _cycleInputSourceShortcut = value;
+        }
+
+        [JsonPropertyName("brightness_shortcut_increment")]
+        public int BrightnessShortcutIncrement { get; set; }
 
         /// <summary>
         /// Gets or sets delay in seconds before refreshing monitors after display changes (hot-plug).

@@ -82,6 +82,21 @@
                                     <tkcontrols:SettingsCard x:Uid="PowerDisplay_ActivationShortcut">
                                         <controls:ShortcutControl HotkeySettings="{x:Bind Path=ViewModel.ActivationShortcut, Mode=TwoWay}" />
                                     </tkcontrols:SettingsCard>
+                                    <tkcontrols:SettingsCard x:Uid="PowerDisplay_IncreaseBrightnessShortcut">
+                                        <controls:ShortcutControl HotkeySettings="{x:Bind Path=ViewModel.IncreaseBrightnessShortcut, Mode=TwoWay}" />
+                                    </tkcontrols:SettingsCard>
+                                    <tkcontrols:SettingsCard x:Uid="PowerDisplay_DecreaseBrightnessShortcut">
+                                        <controls:ShortcutControl HotkeySettings="{x:Bind Path=ViewModel.DecreaseBrightnessShortcut, Mode=TwoWay}" />
+                                    </tkcontrols:SettingsCard>
+                                    <tkcontrols:SettingsCard x:Uid="PowerDisplay_BrightnessShortcutIncrement">
+                                        <ComboBox
+                                            MinWidth="{StaticResource PowerDisplayCompactActionControlMinWidth}"
+                                            ItemsSource="{x:Bind ViewModel.BrightnessShortcutIncrementOptions}"
+                                            SelectedItem="{x:Bind ViewModel.BrightnessShortcutIncrement, Mode=TwoWay}" />
+                                    </tkcontrols:SettingsCard>
+                                    <tkcontrols:SettingsCard x:Uid="PowerDisplay_CycleInputSourceShortcut">
+                                        <controls:ShortcutControl HotkeySettings="{x:Bind Path=ViewModel.CycleInputSourceShortcut, Mode=TwoWay}" />
+                                    </tkcontrols:SettingsCard>
 
                                     <tkcontrols:SettingsCard x:Uid="PowerDisplay_MonitorRefreshDelay">
                                         <ComboBox

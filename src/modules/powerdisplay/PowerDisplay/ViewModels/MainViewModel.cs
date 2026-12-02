@@ -98,6 +98,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         ShowProfileSwitcher = true;
         ShowIdentifyMonitorsButton = true;
         MouseWheelIncrement = 5;
+        BrightnessShortcutIncrement = 5;
         MouseWheelControlMode = PowerDisplay.Models.MouseWheelControlMode.Disabled;
 
         // Initialize settings utils
@@ -138,6 +139,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
     /// </summary>
     [ObservableProperty]
     public partial int MouseWheelIncrement { get; set; }
+
+    [ObservableProperty]
+    public partial int BrightnessShortcutIncrement { get; set; }
 
     /// <summary>
     /// Gets or sets the mouse-wheel mode used for the tray icon, loaded from PowerDisplay settings.
@@ -536,6 +540,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             ShowProfileSwitcher = settings.Properties.ShowProfileSwitcher;
             ShowIdentifyMonitorsButton = settings.Properties.ShowIdentifyMonitorsButton;
             MouseWheelIncrement = settings.Properties.MouseWheelIncrement;
+            BrightnessShortcutIncrement = Math.Clamp(settings.Properties.BrightnessShortcutIncrement > 0 ? settings.Properties.BrightnessShortcutIncrement : 5, 1, 100);
             MouseWheelControlMode = settings.Properties.MouseWheelControlMode.Normalize();
 
             // Load the linked-brightness exclusion set before applying LinkedLevelsActive. If this

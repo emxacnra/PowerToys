@@ -258,7 +258,7 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
         ShowBrightness = monitor.SupportsBrightness;
         ShowContrast = monitor.SupportsContrast;
         ShowVolume = monitor.SupportsVolume;
-        ShowInputSource = false;
+        ShowInputSource = monitor.SupportsInputSource;
         IsRefreshRateEnabled = true;
         UpdateRefreshRateOptions();
         _showPowerState = false;
@@ -420,15 +420,14 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Gets a value indicating whether the More Button should be visible.
-    /// Visible when at least one feature (InputSource or PowerState) is enabled.
+    /// Visible when PowerState is enabled (InputSource has its own direct header button).
     /// </summary>
-    public bool ShowMoreButton => ShowInputSource || ShowPowerState;
+    public bool ShowMoreButton => ShowPowerState;
 
     /// <summary>
     /// Gets a value indicating whether to show separator after Input Source section.
-    /// Only shown when both InputSource and PowerState are visible.
     /// </summary>
-    public bool ShowSeparatorAfterInputSource => ShowInputSource && ShowPowerState;
+    public bool ShowSeparatorAfterInputSource => false;
 
     /// <summary>
     /// Notifies property changes for More Button related properties.

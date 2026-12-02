@@ -396,11 +396,64 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public HotkeySettings IncreaseBrightnessShortcut
+        {
+            get => _settings.Properties.IncreaseBrightnessShortcut;
+            set
+            {
+                if (SetSettingsProperty(_settings.Properties.IncreaseBrightnessShortcut, value, v => _settings.Properties.IncreaseBrightnessShortcut = v))
+                {
+                    _signalNamedEvent(Constants.HotkeyUpdatedPowerDisplayEvent());
+                    Logger.LogInfo("IncreaseBrightnessShortcut changed, signaled HotkeyUpdatedPowerDisplayEvent");
+                }
+            }
+        }
+
+        public HotkeySettings DecreaseBrightnessShortcut
+        {
+            get => _settings.Properties.DecreaseBrightnessShortcut;
+            set
+            {
+                if (SetSettingsProperty(_settings.Properties.DecreaseBrightnessShortcut, value, v => _settings.Properties.DecreaseBrightnessShortcut = v))
+                {
+                    _signalNamedEvent(Constants.HotkeyUpdatedPowerDisplayEvent());
+                    Logger.LogInfo("DecreaseBrightnessShortcut changed, signaled HotkeyUpdatedPowerDisplayEvent");
+                }
+            }
+        }
+
+        public HotkeySettings CycleInputSourceShortcut
+        {
+            get => _settings.Properties.CycleInputSourceShortcut;
+            set
+            {
+                if (SetSettingsProperty(_settings.Properties.CycleInputSourceShortcut, value, v => _settings.Properties.CycleInputSourceShortcut = v))
+                {
+                    _signalNamedEvent(Constants.HotkeyUpdatedPowerDisplayEvent());
+                    Logger.LogInfo("CycleInputSourceShortcut changed, signaled HotkeyUpdatedPowerDisplayEvent");
+                }
+            }
+        }
+
+        public int BrightnessShortcutIncrement
+        {
+            get => _settings.Properties.BrightnessShortcutIncrement;
+            set
+            {
+                if (SetSettingsProperty(_settings.Properties.BrightnessShortcutIncrement, value, v => _settings.Properties.BrightnessShortcutIncrement = v))
+                {
+                    SignalSettingsUpdated();
+                }
+            }
+        }
+
+        public List<int> BrightnessShortcutIncrementOptions => _mouseWheelIncrementOptions;
+
         public override Dictionary<string, HotkeySettings[]> GetAllHotkeySettings()
         {
             var hotkeysDict = new Dictionary<string, HotkeySettings[]>
             {
-                [ModuleName] = [ActivationShortcut],
+                [ModuleName] = [ActivationShortcut, IncreaseBrightnessShortcut, DecreaseBrightnessShortcut, CycleInputSourceShortcut],
             };
 
             return hotkeysDict;

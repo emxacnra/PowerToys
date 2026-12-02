@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<UserControl x:ConnectionId='1'
+    x:Class="Microsoft.PowerToys.Settings.UI.Controls.Card"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Microsoft.PowerToys.Settings.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Padding="8"
+    HorizontalContentAlignment="Stretch"
+    VerticalContentAlignment="Stretch"
+    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+    BorderThickness="1"
+    CornerRadius="{StaticResource OverlayCornerRadius}"
+    mc:Ignorable="d">
+    <Grid x:ConnectionId='2'
+                                                                          
+                                                     
+                                                       
+                                                               
+                                                         >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid x:ConnectionId='3' x:Name="TitleGrid" MinHeight="44">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:ConnectionId='6'
+                Margin="16,0,0,0"
+                VerticalAlignment="Center"
+                AutomationProperties.HeadingLevel="Level2"
+                FontSize="16"
+                FontWeight="SemiBold"
+                                                   />
+            <ContentPresenter x:ConnectionId='7'
+                Grid.Column="2"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                                                             />
+        </Grid>
+        <Rectangle x:ConnectionId='4'
+            x:Name="Divider"
+            Grid.Row="1"
+            Height="1"
+            HorizontalAlignment="Stretch"
+            Fill="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                                                 />
+
+        <ContentPresenter x:ConnectionId='5'
+            Grid.Row="2"
+                                                  
+                                                                                  
+                                                                              
+                                                    />
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:ConnectionId='8' x:Name="TitleGridVisibilityStates">
+                <VisualState x:ConnectionId='9' x:Name="TitleGridVisible" />
+                <VisualState x:ConnectionId='10' x:Name="TitleGridCollapsed">
+                    <VisualState.Setters>
+                        <Setter Target="TitleGrid.Visibility" Value="Collapsed" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+    </Grid>
+</UserControl>
+

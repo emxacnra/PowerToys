@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using ManagedCommon;
 using Microsoft.PowerToys.Settings.UI.Library;
@@ -16,19 +17,33 @@ namespace PowerDisplay.Helpers
     /// </summary>
     internal sealed partial class HotkeyService : IDisposable
     {
-        private const int HotkeyId = 9001;
+        private const int ActivationHotkeyId = 9001;
+        private const int IncreaseBrightnessHotkeyId = 9002;
+        private const int DecreaseBrightnessHotkeyId = 9003;
+        private const int CycleInputSourceHotkeyId = 9004;
 
         private readonly SettingsUtils _settingsUtils;
-        private readonly Action _hotkeyAction;
+        private readonly Action _toggleAction;
+        private readonly Action _increaseBrightnessAction;
+        private readonly Action _decreaseBrightnessAction;
+        private readonly Action _cycleInputSourceAction;
+        private readonly HashSet<int> _registeredIds = new();
 
         private nint _hwnd;
-        private bool _isRegistered;
         private bool _disposed;
 
-        public HotkeyService(SettingsUtils settingsUtils, Action hotkeyAction)
+        public HotkeyService(
+            SettingsUtils settingsUtils,
+            Action toggleAction,
+            Action increaseBrightnessAction,
+            Action decreaseBrightnessAction,
+            Action cycleInputSourceAction)
         {
             _settingsUtils = settingsUtils;
-            _hotkeyAction = hotkeyAction;
+            _toggleAction = toggleAction;
+            _increaseBrightnessAction = increaseBrightnessAction;
+            _decreaseBrightnessAction = decreaseBrightnessAction;
+            _cycleInputSourceAction = cycleInputSourceAction;
         }
 
         /// <summary>
@@ -47,83 +62,105 @@ namespace PowerDisplay.Helpers
         /// <returns>True if the message was handled.</returns>
         public bool HandleMessage(uint uMsg, nuint wParam)
         {
-            if (uMsg == WmHotkey && (int)wParam == HotkeyId)
+            if (uMsg != WmHotkey)
             {
-                try
-                {
-                    _hotkeyAction?.Invoke();
-                }
-                catch (Exception ex)
-                {
-                    Logger.LogError($"[HotkeyService] Hotkey action failed: {ex.Message}");
-                }
-
-                return true;
+                return false;
             }
 
-            return false;
+            Action? action = (int)wParam switch
+            {
+                ActivationHotkeyId => _toggleAction,
+                IncreaseBrightnessHotkeyId => _increaseBrightnessAction,
+                DecreaseBrightnessHotkeyId => _decreaseBrightnessAction,
+                CycleInputSourceHotkeyId => _cycleInputSourceAction,
+                _ => null,
+            };
+
+            if (action == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                action.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError($"[HotkeyService] Hotkey action failed: {ex.Message}");
+            }
+
+            return true;
         }
 
         /// <summary>
-        /// Reload settings and re-register hotkey.
+        /// Reload settings and re-register hotkeys.
         /// Call this when settings change.
         /// </summary>
         public void ReloadSettings()
         {
-            UnregisterHotkey();
+            UnregisterAllHotkeys();
 
             var settings = _settingsUtils.GetSettingsOrDefault<PowerDisplaySettings>(PowerDisplaySettings.ModuleName);
-            var hotkey = settings?.Properties?.ActivationShortcut;
-
-            if (hotkey == null || !hotkey.IsValid())
+            var props = settings?.Properties;
+            if (props == null)
             {
                 return;
             }
 
-            RegisterHotkey(hotkey);
+            var seen = new HashSet<(uint Modifiers, uint Code)>();
+            TryRegister(ActivationHotkeyId, props.ActivationShortcut, noRepeat: true, seen);
+            TryRegister(IncreaseBrightnessHotkeyId, props.IncreaseBrightnessShortcut, noRepeat: false, seen);
+            TryRegister(DecreaseBrightnessHotkeyId, props.DecreaseBrightnessShortcut, noRepeat: false, seen);
+            TryRegister(CycleInputSourceHotkeyId, props.CycleInputSourceShortcut, noRepeat: true, seen);
         }
 
-        private void RegisterHotkey(HotkeySettings hotkey)
+        private void TryRegister(int id, HotkeySettings? hotkey, bool noRepeat, HashSet<(uint Modifiers, uint Code)> seen)
         {
-            if (_hwnd == 0)
+            if (hotkey == null || !hotkey.IsValid() || _hwnd == 0)
             {
-                Logger.LogWarning("[HotkeyService] Cannot register hotkey: window handle not set");
                 return;
             }
 
-            // Build modifiers using bit flags
-            uint modifiers = ModNoRepeat
+            uint modifiers = (noRepeat ? ModNoRepeat : 0)
                 | (hotkey.Win ? ModWin : 0)
                 | (hotkey.Ctrl ? ModControl : 0)
                 | (hotkey.Alt ? ModAlt : 0)
                 | (hotkey.Shift ? ModShift : 0);
 
-            if (RegisterHotKeyNative(_hwnd, HotkeyId, modifiers, (uint)hotkey.Code))
+            if (!seen.Add((modifiers & ~ModNoRepeat, (uint)hotkey.Code)))
             {
-                _isRegistered = true;
+                Logger.LogWarning($"[HotkeyService] Skipping duplicate hotkey {hotkey} for id={id}");
+                return;
+            }
+
+            if (RegisterHotKeyNative(_hwnd, id, modifiers, (uint)hotkey.Code))
+            {
+                _registeredIds.Add(id);
             }
             else
             {
-                Logger.LogError($"[HotkeyService] Failed to register hotkey: {hotkey}, error={Marshal.GetLastWin32Error()}");
+                Logger.LogError($"[HotkeyService] Failed to register hotkey {hotkey} (id={id}), error={Marshal.GetLastWin32Error()}");
             }
         }
 
-        private void UnregisterHotkey()
+        private void UnregisterAllHotkeys()
         {
-            if (!_isRegistered || _hwnd == 0)
+            if (_hwnd == 0 || _registeredIds.Count == 0)
             {
                 return;
             }
 
-            bool success = UnregisterHotKeyNative(_hwnd, HotkeyId);
-
-            if (!success)
+            foreach (var id in _registeredIds)
             {
-                var error = Marshal.GetLastWin32Error();
-                Logger.LogWarning($"[HotkeyService] Failed to unregister hotkey, error={error}");
+                if (!UnregisterHotKeyNative(_hwnd, id))
+                {
+                    var error = Marshal.GetLastWin32Error();
+                    Logger.LogWarning($"[HotkeyService] Failed to unregister hotkey id={id}, error={error}");
+                }
             }
 
-            _isRegistered = false;
+            _registeredIds.Clear();
         }
 
         public void Dispose()
@@ -133,7 +170,7 @@ namespace PowerDisplay.Helpers
                 return;
             }
 
-            UnregisterHotkey();
+            UnregisterAllHotkeys();
             _disposed = true;
         }
 

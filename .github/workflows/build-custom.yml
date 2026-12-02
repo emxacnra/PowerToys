@@ -47,10 +47,10 @@ jobs:
           Write-Host "Using VCPKG_ROOT=$vcpkgRoot"
           "VCPKG_ROOT=$vcpkgRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-      - name: Build custom PowerToys (8 modules)
+      - name: Build custom PowerToys (8 modules + installer)
         shell: pwsh
         run: |
-          & .\tools\build\build-custom.ps1 -Platform x64 -Configuration Release
+          & .\tools\build\build-custom.ps1 -Platform x64 -Configuration Release -BuildInstaller
 
       - name: Stage build output
         shell: pwsh
@@ -62,9 +62,21 @@ jobs:
           if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
           $global:LASTEXITCODE = 0
 
+          $setupSrc = Join-Path $PWD "installer\PowerToysSetupVNext\x64\Release\UserSetup"
+          $setupDst = Join-Path $PWD "artifact\PowerToys-Custom-Setup-x64"
+          New-Item -ItemType Directory -Path $setupDst -Force | Out-Null
+          Get-ChildItem -Path $setupSrc -Recurse -Include *.exe,*.msi -File | Copy-Item -Destination $setupDst -Force
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: PowerToys-Custom-x64
           path: artifact/PowerToys-Custom-x64
+          retention-days: 14
+
+      - name: Upload setup installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowerToys-Custom-Setup-x64
+          path: artifact/PowerToys-Custom-Setup-x64
           retention-days: 14

@@ -4,7 +4,8 @@ Selective Release/Debug build for PowerToys Custom (core + 8 selected modules on
 #>
 param (
     [string]$Platform = 'x64',
-    [string]$Configuration = 'Release'
+    [string]$Configuration = 'Release',
+    [switch]$BuildInstaller
 )
 
 $ErrorActionPreference = 'Stop'
@@ -63,3 +64,43 @@ foreach ($proj in $ProjectsToBuild) {
 }
 
 Write-Host "[BUILD-CUSTOM] All selected projects built successfully."
+
+if ($BuildInstaller) {
+    Write-Host "[BUILD-CUSTOM] Building WiX v5 per-user installer..."
+
+    if (-not $env:NUGET_PACKAGES) {
+        $env:NUGET_PACKAGES = Join-Path $env:USERPROFILE '.nuget\packages'
+    }
+    New-Item -ItemType Directory -Path $env:NUGET_PACKAGES -Force | Out-Null
+
+    $installerPackagesDir = Join-Path $repoRoot 'installer\packages'
+    $caPackagesConfig = Join-Path $repoRoot 'installer\PowerToysSetupCustomActionsVNext\packages.config'
+    if ($nugetCmd -and (Test-Path $caPackagesConfig)) {
+        & $nugetCmd.Source restore $caPackagesConfig -ConfigFile (Join-Path $repoRoot 'NuGet.config') -PackagesDirectory $installerPackagesDir -NonInteractive
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+
+    RunMSBuild 'installer\PowerToysSetup.slnx' '/p:CIBuild=true /t:restore /p:RestorePackagesConfig=true' $Platform $Configuration
+
+    foreach ($pkg in @('WixToolset.WcaUtil', 'WixToolset.DUtil')) {
+        $lowerPkg = $pkg.ToLowerInvariant()
+        $targetDir = Join-Path $env:NUGET_PACKAGES "$lowerPkg\5.0.2"
+        $sourceDir = Join-Path $installerPackagesDir "$pkg.5.0.2"
+        if (-not (Test-Path $targetDir) -and (Test-Path $sourceDir)) {
+            Write-Host "[BUILD-CUSTOM] Copying $pkg.5.0.2 to $targetDir"
+            New-Item -ItemType Directory -Path (Split-Path -Parent $targetDir) -Force | Out-Null
+            Copy-Item -Path $sourceDir -Destination $targetDir -Recurse -Force
+        }
+    }
+
+    RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysInstallerVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true' $Platform $Configuration
+
+    $userSetupDir = Join-Path $repoRoot "installer\PowerToysSetupVNext\$Platform\$Configuration\UserSetup"
+    $msiEnUsDir = Join-Path $userSetupDir 'en-us'
+    if (Test-Path $msiEnUsDir) {
+        Get-ChildItem -Path $msiEnUsDir -Filter *.msi | Move-Item -Destination $userSetupDir -Force
+    }
+
+    RunMSBuild 'installer\PowerToysSetup.slnx' '/m /t:PowerToysBootstrapperVNext /p:PerUser=true /p:CIBuild=true /p:SkipCppCodeAnalysis=true' $Platform $Configuration
+    Write-Host "[BUILD-CUSTOM] Installer build completed."
+}

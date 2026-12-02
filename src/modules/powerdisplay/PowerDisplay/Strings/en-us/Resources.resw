@@ -252,6 +252,9 @@
   <data name="InputSourceHeader.Text" xml:space="preserve">
     <value>Input source</value>
   </data>
+  <data name="InputSourceButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Input source</value>
+  </data>
   <data name="PowerStateHeader.Text" xml:space="preserve">
     <value>Power state</value>
   </data>

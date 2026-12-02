@@ -408,7 +408,59 @@
                                                                 </Flyout>
                                                             </Button.Flyout>
                                                         </Button>
-                                                        <!--  More Button (Input Source + Power State)  -->
+                                                        <!--  Input Source Button  -->
+                                                        <Button
+                                                            x:Uid="InputSourceButton"
+                                                            Content="{ui:FontIcon Glyph=&#xE8AB;,
+                                                                                  FontSize={StaticResource FlyoutActionGlyphFontSize}}"
+                                                            IsEnabled="{x:Bind IsInteractionEnabled, Mode=OneWay}"
+                                                            Style="{StaticResource SubtleButtonStyle}"
+                                                            ToolTipService.ToolTip="{x:Bind CurrentInputSourceName, Mode=OneWay}"
+                                                            Visibility="{x:Bind helpers:VisibilityConverter.BoolToVisibility(ShowInputSource), Mode=OneWay}">
+                                                            <Button.Flyout>
+                                                                <Flyout
+                                                                    Opened="Flyout_Opened"
+                                                                    Placement="BottomEdgeAlignedRight"
+                                                                    ShouldConstrainToRootBounds="False">
+                                                                    <ListView
+                                                                        MinWidth="{StaticResource FlyoutContextMenuMinWidth}"
+                                                                        MaxWidth="{StaticResource FlyoutContextMenuMaxWidth}"
+                                                                        ItemsSource="{x:Bind AvailableInputSources, Mode=OneWay}"
+                                                                        SelectionChanged="{x:Bind HandleInputSourceSelectionChanged}"
+                                                                        SelectionMode="Single">
+                                                                        <ListView.Header>
+                                                                            <TextBlock
+                                                                                x:Uid="InputSourceHeader"
+                                                                                Margin="{StaticResource FlyoutListHeaderMargin}"
+                                                                                FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
+                                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                                        </ListView.Header>
+                                                                        <ListView.ItemTemplate>
+                                                                            <DataTemplate x:DataType="vm:InputSourceItem">
+                                                                                <Grid Padding="{StaticResource FlyoutListItemPadding}">
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="*" />
+                                                                                        <ColumnDefinition Width="Auto" />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <TextBlock
+                                                                                        VerticalAlignment="Center"
+                                                                                        Text="{x:Bind Name}"
+                                                                                        TextTrimming="CharacterEllipsis"
+                                                                                        TextWrapping="NoWrap" />
+                                                                                    <FontIcon
+                                                                                        Grid.Column="1"
+                                                                                        Margin="{StaticResource FlyoutSelectionGlyphMargin}"
+                                                                                        FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
+                                                                                        Glyph="&#xE73E;"
+                                                                                        Visibility="{x:Bind SelectionVisibility}" />
+                                                                                </Grid>
+                                                                            </DataTemplate>
+                                                                        </ListView.ItemTemplate>
+                                                                    </ListView>
+                                                                </Flyout>
+                                                            </Button.Flyout>
+                                                        </Button>
+                                                        <!--  More Button (Power State)  -->
                                                         <Button
                                                             x:Uid="MoreOptionsTooltip"
                                                             Content="{ui:FontIcon Glyph=&#xE712;,
@@ -421,47 +473,6 @@
                                                                     Placement="BottomEdgeAlignedRight"
                                                                     ShouldConstrainToRootBounds="False">
                                                                     <StackPanel MinWidth="{StaticResource FlyoutContextMenuMinWidth}" MaxWidth="{StaticResource FlyoutContextMenuMaxWidth}">
-                                                                        <!--  Input Source Section  -->
-                                                                        <ListView
-                                                                            ItemsSource="{x:Bind AvailableInputSources, Mode=OneWay}"
-                                                                            SelectionChanged="{x:Bind HandleInputSourceSelectionChanged}"
-                                                                            SelectionMode="Single"
-                                                                            Visibility="{x:Bind helpers:VisibilityConverter.BoolToVisibility(ShowInputSource), Mode=OneWay}">
-                                                                            <ListView.Header>
-                                                                                <TextBlock
-                                                                                    x:Uid="InputSourceHeader"
-                                                                                    Margin="{StaticResource FlyoutListHeaderMargin}"
-                                                                                    FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
-                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                                                            </ListView.Header>
-                                                                            <ListView.ItemTemplate>
-                                                                                <DataTemplate x:DataType="vm:InputSourceItem">
-                                                                                    <Grid Padding="{StaticResource FlyoutListItemPadding}">
-                                                                                        <Grid.ColumnDefinitions>
-                                                                                            <ColumnDefinition Width="*" />
-                                                                                            <ColumnDefinition Width="Auto" />
-                                                                                        </Grid.ColumnDefinitions>
-                                                                                        <TextBlock
-                                                                                            VerticalAlignment="Center"
-                                                                                            Text="{x:Bind Name}"
-                                                                                            TextTrimming="CharacterEllipsis"
-                                                                                            TextWrapping="NoWrap" />
-                                                                                        <FontIcon
-                                                                                            Grid.Column="1"
-                                                                                            Margin="{StaticResource FlyoutSelectionGlyphMargin}"
-                                                                                            FontSize="{StaticResource FlyoutSecondaryTextFontSize}"
-                                                                                            Glyph="&#xE73E;"
-                                                                                            Visibility="{x:Bind SelectionVisibility}" />
-                                                                                    </Grid>
-                                                                                </DataTemplate>
-                                                                            </ListView.ItemTemplate>
-                                                                        </ListView>
-                                                                        <!--  Separator between Input Source and Power State  -->
-                                                                        <Border
-                                                                            Height="{StaticResource FlyoutSeparatorHeight}"
-                                                                            Margin="{StaticResource FlyoutSeparatorMargin}"
-                                                                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"
-                                                                            Visibility="{x:Bind helpers:VisibilityConverter.BoolToVisibility(ShowSeparatorAfterInputSource), Mode=OneWay}" />
                                                                         <!--  Power State Section  -->
                                                                         <ListView
                                                                             ItemsSource="{x:Bind AvailablePowerStates, Mode=OneWay}"

@@ -1,0 +1,99 @@
+﻿<!--  Copyright (c) Microsoft Corporation. All rights reserved.  -->
+<!--  Licensed under the MIT License. See LICENSE in the project root for license information.  -->
+
+<UserControl x:ConnectionId='1'
+    x:Class="Peek.FilePreviewer.Controls.AudioControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Peek.FilePreviewer.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tkconverters="using:CommunityToolkit.WinUI.Converters"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <tkconverters:StringVisibilityConverter x:Key="StringVisibilityConverter" />
+    </UserControl.Resources>
+
+    <Grid
+        Margin="24"
+        VerticalAlignment="Center"
+        ColumnSpacing="24"
+        RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border x:ConnectionId='2'
+            Grid.Row="0"
+            Grid.Column="0"
+            HorizontalAlignment="Right"
+            BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+            BorderThickness="1"
+                                                                      >
+            <Image x:ConnectionId='13' Width="180"                                                 />
+        </Border>
+
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="1"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Spacing="4">
+            <TextBlock x:ConnectionId='5'
+                MaxLines="3"
+                Style="{StaticResource TitleTextBlockStyle}"
+                                                         
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="Wrap">
+                <ToolTipService.ToolTip>
+                    <ToolTip x:ConnectionId='12'                                              />
+                </ToolTipService.ToolTip>
+            </TextBlock>
+            <TextBlock x:ConnectionId='6'
+                                                          
+                TextTrimming="CharacterEllipsis"
+                                                                                                                      >
+                <ToolTipService.ToolTip>
+                    <ToolTip x:ConnectionId='11'                                               />
+                </ToolTipService.ToolTip>
+            </TextBlock>
+            <TextBlock x:ConnectionId='7'
+                                                         
+                TextTrimming="CharacterEllipsis"
+                                                                                                                     >
+                <ToolTipService.ToolTip>
+                    <ToolTip x:ConnectionId='10'                                              />
+                </ToolTipService.ToolTip>
+            </TextBlock>
+            <TextBlock x:ConnectionId='8'                                            TextTrimming="CharacterEllipsis">
+                <ToolTipService.ToolTip>
+                    <ToolTip x:ConnectionId='9'                                               />
+                </ToolTipService.ToolTip>
+            </TextBlock>
+        </StackPanel>
+
+        <MediaPlayerElement x:ConnectionId='3'
+            x:Name="PlayerElement"
+            Grid.Row="1"
+            Grid.ColumnSpan="2"
+            AreTransportControlsEnabled="True"
+            AutoPlay="True"
+                                                             >
+            <MediaPlayerElement.KeyboardAccelerators>
+                <KeyboardAccelerator x:ConnectionId='4' Key="Space"                                             />
+            </MediaPlayerElement.KeyboardAccelerators>
+            <MediaPlayerElement.TransportControls>
+                <MediaTransportControls
+                    MaxWidth="800"
+                    IsCompact="True"
+                    IsZoomButtonVisible="False" />
+            </MediaPlayerElement.TransportControls>
+        </MediaPlayerElement>
+    </Grid>
+</UserControl>
+

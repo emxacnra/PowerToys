@@ -608,7 +608,8 @@ void run_settings_window(bool show_oobe_window, bool show_scoobe_window, std::op
         settings_caller_policy.expectedDirectory = get_module_folderpath() + L"\\WinUI3Apps";
         settings_caller_policy.allowedBasenames = { L"PowerToys.Settings.exe" };
         settings_caller_policy.expectedVersion = interop_auth::GetOwnModuleVersion();
-        settings_caller_policy.requireMicrosoftSignature = true;
+        // Private custom build is not Microsoft-signed; directory, basename, and version checks remain enforced.
+        settings_caller_policy.requireMicrosoftSignature = false;
         settings_caller_policy.logReject = [](const interop_auth::AuthResult& r) {
             Logger::warn(L"Rejected unauthenticated Settings pipe client: pid={} image='{}' reason={}",
                          r.pid,

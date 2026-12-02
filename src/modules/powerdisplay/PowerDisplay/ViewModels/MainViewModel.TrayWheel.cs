@@ -15,7 +15,9 @@ namespace PowerDisplay.ViewModels;
 public partial class MainViewModel
 {
     private const uint MonitorDefaultToPrimary = 1;
+    private const uint MonitorDefaultToNearest = 2;
 
+    private readonly Dictionary<string, int> _lastCycledInputSourceIndex = new(MonitorIdComparer.Instance);
     private bool _trayWheelNoTargetLogged;
 
     /// <summary>
@@ -58,8 +60,94 @@ public partial class MainViewModel
     /// <param name="notches">The signed number of complete wheel notches.</param>
     public void AdjustBrightnessFromTrayWheel(int notches)
     {
+        ApplyBrightnessDelta(MouseWheelControlMode.Normalize(), (long)notches * MouseWheelIncrement);
+    }
+
+    public void AdjustBrightnessByShortcut(int direction)
+    {
+        if (!IsInitialized || !IsInteractionEnabled || direction == 0)
+        {
+            return;
+        }
+
         var mode = MouseWheelControlMode.Normalize();
-        var adjustments = PlanTrayWheelAdjustments(mode, notches);
+        if (mode == MouseWheelMode.Disabled)
+        {
+            mode = MouseWheelMode.AllDisplays;
+        }
+
+        var step = System.Math.Clamp(BrightnessShortcutIncrement, 1, 100);
+        ApplyBrightnessDelta(mode, (long)direction * step);
+    }
+
+    public async System.Threading.Tasks.Task CycleInputSourceByShortcutAsync()
+    {
+        if (!IsInitialized || !IsInteractionEnabled)
+        {
+            return;
+        }
+
+        MonitorViewModel? target = null;
+        var cursorGdi = GetCursorGdiDeviceName();
+        var primaryGdi = GetPrimaryGdiDeviceName();
+
+        foreach (var monitor in Monitors)
+        {
+            if (!monitor.SupportsInputSource || monitor.AvailableInputSources is not { Count: > 1 })
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(cursorGdi) &&
+                string.Equals(monitor.GdiDeviceName, cursorGdi, System.StringComparison.OrdinalIgnoreCase))
+            {
+                target = monitor;
+                break;
+            }
+
+            if (target == null &&
+                !string.IsNullOrWhiteSpace(primaryGdi) &&
+                string.Equals(monitor.GdiDeviceName, primaryGdi, System.StringComparison.OrdinalIgnoreCase))
+            {
+                target = monitor;
+            }
+        }
+
+        if (target == null)
+        {
+            foreach (var monitor in Monitors)
+            {
+                if (monitor.SupportsInputSource && monitor.AvailableInputSources is { Count: > 1 })
+                {
+                    target = monitor;
+                    break;
+                }
+            }
+        }
+
+        if (target == null || target.AvailableInputSources is not { Count: > 1 } sources)
+        {
+            Logger.LogWarning("[Hotkey] No monitor with multiple input sources available to cycle");
+            return;
+        }
+
+        var currentIndex = sources.FindIndex(s => s.Value == target.CurrentInputSource);
+        if (currentIndex < 0 && _lastCycledInputSourceIndex.TryGetValue(target.Id, out var prevIndex))
+        {
+            currentIndex = prevIndex;
+        }
+
+        var nextIndex = (currentIndex + 1) % sources.Count;
+        _lastCycledInputSourceIndex[target.Id] = nextIndex;
+
+        var nextSource = sources[nextIndex];
+        Logger.LogInfo($"[Hotkey] Cycling input source on '{target.DisplayName}' to '{nextSource.Name}' (0x{nextSource.Value:X2})");
+        await target.SetInputSourceAsync(nextSource.Value);
+    }
+
+    private void ApplyBrightnessDelta(MouseWheelMode mode, long delta)
+    {
+        var adjustments = PlanBrightnessAdjustments(mode, delta);
 
         if (adjustments.Count == 0)
         {
@@ -123,9 +211,9 @@ public partial class MainViewModel
         }
     }
 
-    private IReadOnlyList<TrayWheelAdjustmentPlanner.Adjustment> PlanTrayWheelAdjustments(
+    private IReadOnlyList<TrayWheelAdjustmentPlanner.Adjustment> PlanBrightnessAdjustments(
         MouseWheelMode mode,
-        int notches)
+        long delta)
     {
         if (!TryGetTrayWheelScope(mode, out var primaryGdiDeviceName))
         {
@@ -142,7 +230,7 @@ public partial class MainViewModel
             mode,
             targets,
             primaryGdiDeviceName,
-            (long)notches * MouseWheelIncrement);
+            delta);
     }
 
     /// <summary>
@@ -190,6 +278,22 @@ public partial class MainViewModel
         var monitor = MonitorFromPointNative(
             new NativePoint(0, 0),
             MonitorDefaultToPrimary);
+        return GetMonitorGdiDeviceName(monitor);
+    }
+
+    private static unsafe string? GetCursorGdiDeviceName()
+    {
+        if (!GetCursorPosNative(out var point))
+        {
+            return null;
+        }
+
+        var monitor = MonitorFromPointNative(point, MonitorDefaultToNearest);
+        return GetMonitorGdiDeviceName(monitor);
+    }
+
+    private static unsafe string? GetMonitorGdiDeviceName(nint monitor)
+    {
         if (monitor == 0)
         {
             return null;
@@ -218,6 +322,10 @@ public partial class MainViewModel
 
         public readonly int Y;
     }
+
+    [LibraryImport("user32.dll", EntryPoint = "GetCursorPos")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetCursorPosNative(out NativePoint lpPoint);
 
     [LibraryImport("user32.dll", EntryPoint = "MonitorFromPoint")]
     private static partial nint MonitorFromPointNative(

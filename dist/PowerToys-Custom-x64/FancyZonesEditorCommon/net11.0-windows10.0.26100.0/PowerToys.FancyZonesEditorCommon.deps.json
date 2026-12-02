@@ -1,0 +1,135 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "PowerToys.FancyZonesEditorCommon/0.0.1.0": {
+        "dependencies": {
+          "Microsoft.Windows.CsWinRT": "2.3.1",
+          "System.IO.Abstractions": "22.0.13",
+          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.26100.87"
+        },
+        "runtime": {
+          "PowerToys.FancyZonesEditorCommon.dll": {}
+        }
+      },
+      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.26100.87": {
+        "runtime": {
+          "Microsoft.Windows.SDK.NET.dll": {
+            "assemblyVersion": "10.0.26100.86",
+            "fileVersion": "10.0.26100.86"
+          },
+          "WinRT.Runtime.dll": {
+            "assemblyVersion": "2.3.1.0",
+            "fileVersion": "2.3.1.54291"
+          }
+        }
+      },
+      "Microsoft.Windows.CsWinRT/2.3.1": {
+        "runtime": {
+          "lib/net9.0/WinRT.Runtime.dll": {
+            "assemblyVersion": "2.3.1.0",
+            "fileVersion": "2.3.1.54291",
+            "localPath": "WinRT.Runtime.dll"
+          }
+        }
+      },
+      "System.IO.Abstractions/22.0.13": {
+        "dependencies": {
+          "TestableIO.System.IO.Abstractions": "22.0.13",
+          "TestableIO.System.IO.Abstractions.Wrappers": "22.0.13"
+        },
+        "runtime": {
+          "lib/net9.0/System.IO.Abstractions.dll": {
+            "assemblyVersion": "22.0.13.0",
+            "fileVersion": "22.0.13.0",
+            "localPath": "System.IO.Abstractions.dll"
+          }
+        }
+      },
+      "TestableIO.System.IO.Abstractions/22.0.13": {
+        "dependencies": {
+          "Testably.Abstractions.FileSystem.Interface": "9.0.0"
+        },
+        "runtime": {
+          "lib/net9.0/TestableIO.System.IO.Abstractions.dll": {
+            "assemblyVersion": "22.0.13.0",
+            "fileVersion": "22.0.13.0",
+            "localPath": "TestableIO.System.IO.Abstractions.dll"
+          }
+        }
+      },
+      "TestableIO.System.IO.Abstractions.Wrappers/22.0.13": {
+        "dependencies": {
+          "Testably.Abstractions.FileSystem.Interface": "9.0.0"
+        },
+        "runtime": {
+          "lib/net9.0/TestableIO.System.IO.Abstractions.Wrappers.dll": {
+            "assemblyVersion": "22.0.13.0",
+            "fileVersion": "22.0.13.0",
+            "localPath": "TestableIO.System.IO.Abstractions.Wrappers.dll"
+          }
+        }
+      },
+      "Testably.Abstractions.FileSystem.Interface/9.0.0": {
+        "runtime": {
+          "lib/net9.0/Testably.Abstractions.FileSystem.Interface.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0",
+            "localPath": "Testably.Abstractions.FileSystem.Interface.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PowerToys.FancyZonesEditorCommon/0.0.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.26100.87": {
+      "type": "runtimepack",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Windows.CsWinRT/2.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ojoYrj8m8mAx6LVxofQXgfvsReDTv2LQFeDgXt5Lw99r5fv7dCR19ybd1JN0OueaWvL+BNqv0E7zZCgqptP9zA==",
+      "path": "microsoft.windows.cswinrt/2.3.1",
+      "hashPath": "microsoft.windows.cswinrt.2.3.1.nupkg.sha512"
+    },
+    "System.IO.Abstractions/22.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TE3t0kybv17Fb+N5zCpGIEZc7N/aqIsBLetLsqWYeqwOiCVSkUVfWly8h0kp/nsWfaKrO90AsJfLsovzQoIVsg==",
+      "path": "system.io.abstractions/22.0.13",
+      "hashPath": "system.io.abstractions.22.0.13.nupkg.sha512"
+    },
+    "TestableIO.System.IO.Abstractions/22.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4fZViWZ0+QOJT+rou7+uwV1r0YT204VjYIJeOxu6KkjAZGY9hRmcwT7rUDYwSypNiOrsM5bn7aXzvv2t0acVMw==",
+      "path": "testableio.system.io.abstractions/22.0.13",
+      "hashPath": "testableio.system.io.abstractions.22.0.13.nupkg.sha512"
+    },
+    "TestableIO.System.IO.Abstractions.Wrappers/22.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-IdkOdnhmiK7wR3ObL/nUomw2tfEKtykUSefIhTOo6IhdBuywtbwj6F3zoXC/7KCD/7QxxP2jfax4s38daBQeMQ==",
+      "path": "testableio.system.io.abstractions.wrappers/22.0.13",
+      "hashPath": "testableio.system.io.abstractions.wrappers.22.0.13.nupkg.sha512"
+    },
+    "Testably.Abstractions.FileSystem.Interface/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uksk86YlnzAdyfVNu3wICU0X5iXVe9LF7Q3UkngNliHWEvM5gvAlOUr+jmd9JwmbJWISH5+i1vyXE02lEVz7WQ==",
+      "path": "testably.abstractions.filesystem.interface/9.0.0",
+      "hashPath": "testably.abstractions.filesystem.interface.9.0.0.nupkg.sha512"
+    }
+  }
+}
