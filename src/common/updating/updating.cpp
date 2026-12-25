@@ -22,6 +22,10 @@ namespace // Strings in this namespace should not be localized
     const wchar_t NETWORK_ERROR[] = L"Network error";
 
     const size_t MAX_DOWNLOAD_ATTEMPTS = 3;
+
+    // Custom build: official Microsoft installers would replace it and drop every customization,
+    // so never offer them. Update with tools\build\sync-upstream.ps1 and a rebuild instead.
+    constexpr bool OFFER_OFFICIAL_UPDATES = false;
 }
 
 namespace updating
@@ -88,6 +92,11 @@ namespace updating
         if constexpr (VERSION_MAJOR == 0 && VERSION_MINOR == 0)
         {
             co_return std::unexpected(LOCAL_BUILD_ERROR);
+        }
+
+        if constexpr (!OFFER_OFFICIAL_UPDATES)
+        {
+            co_return version_up_to_date{};
         }
 
         try
