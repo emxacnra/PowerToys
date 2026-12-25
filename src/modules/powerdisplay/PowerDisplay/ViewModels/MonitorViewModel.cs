@@ -255,6 +255,7 @@ public partial class MonitorViewModel : ObservableObject, IDisposable
         //   - Brightness / Contrast / Volume: enabled if the hardware advertises the VCP code.
         //   - InputSource / ColorTemperature / PowerState: always disabled by default (dangerous
         //     features); the user opts in via the Settings UI confirmation dialog.
+        //   - Rotation / RefreshRate: disabled by default; users opt in via Settings UI.
         ShowBrightness = monitor.SupportsBrightness;
         ShowContrast = monitor.SupportsContrast;
         ShowVolume = monitor.SupportsVolume;

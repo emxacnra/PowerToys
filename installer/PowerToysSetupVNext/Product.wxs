@@ -152,6 +152,10 @@
 
     <CustomAction Id="UninstallPackageIdentityMSIX" Return="ignore" Impersonate="yes" DllEntry="UninstallPackageIdentityMSIXCA" BinaryRef="PTCustomActions" />
 
+    <CustomAction Id="SetUninstallModuleSparsePackagesParam" Property="UninstallModuleSparsePackages" Value="[INSTALLFOLDER];[InstallScope]" />
+
+    <CustomAction Id="UninstallModuleSparsePackages" Return="ignore" Impersonate="yes" Execute="deferred" DllEntry="UninstallModuleSparsePackagesCA" BinaryRef="PTCustomActions" />
+
     <CustomAction Id="InstallDSCModule" Return="ignore" Impersonate="yes" Execute="deferred" DllEntry="InstallDSCModuleCA" BinaryRef="PTCustomActions" />
 
     <CustomAction Id="UninstallDSCModule" Return="ignore" Impersonate="yes" DllEntry="UninstallDSCModuleCA" BinaryRef="PTCustomActions" />
