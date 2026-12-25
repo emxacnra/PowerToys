@@ -193,20 +193,8 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
         public bool IsProgressActive => CurrentUpdateUIState is UpdateUIState.Checking or UpdateUIState.Downloading;
 
-        public string PrimaryActionText
-        {
-            get
-            {
-                var resourceLoader = ResourceLoaderInstance.ResourceLoader;
-                return CurrentUpdateUIState switch
-                {
-                    UpdateUIState.ReadyToDownload or UpdateUIState.Downloading => resourceLoader.GetString("General_DownloadAndInstall/Content"),
-                    UpdateUIState.ReadyToInstall => resourceLoader.GetString("General_InstallNow/Content"),
-                    UpdateUIState.ErrorDownloading => resourceLoader.GetString("General_TryAgainToDownloadAndInstall/Content"),
-                    _ => resourceLoader.GetString("GeneralPage_CheckForUpdates/Content"),
-                };
-            }
-        }
+        // Custom build: official releases are announced but never installed, so the button only checks.
+        public string PrimaryActionText => ResourceLoaderInstance.ResourceLoader.GetString("GeneralPage_CheckForUpdates/Content");
 
         public bool ShowReleaseLink => CurrentUpdateUIState is
             UpdateUIState.ReadyToDownload or
@@ -369,14 +357,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
         private void ExecutePrimaryAction()
         {
-            if (CurrentUpdateUIState is UpdateUIState.UpToDate or UpdateUIState.Checking or UpdateUIState.NetworkError)
-            {
-                CheckForUpdates();
-            }
-            else
-            {
-                UpdateNow();
-            }
+            CheckForUpdates();
         }
 
         internal void RefreshUpdatingState()

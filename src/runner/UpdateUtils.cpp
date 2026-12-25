@@ -173,7 +173,7 @@ void ProcessNewVersionInfo(const github_version_info& version_info,
     state.isPrerelease = new_version_info.is_prerelease;
     Logger::trace(L"Discovered new version {}", new_version_info.version.toWstring());
 
-    const bool already_downloaded = state.state == UpdateState::readyToInstall && state.downloadedInstallerFilename == new_version_info.installer_filename;
+    const bool already_downloaded = can_install_official_releases() && state.state == UpdateState::readyToInstall && state.downloadedInstallerFilename == new_version_info.installer_filename;
     if (already_downloaded)
     {
         Logger::trace(L"New version is already downloaded");
@@ -262,7 +262,7 @@ void PeriodicUpdateWorker()
         std::this_thread::sleep_for(std::chrono::minutes{ sleep_minutes_till_next_update });
 
         // Auto download setting.
-        bool download_update = !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
+        bool download_update = can_install_official_releases() && !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
         if (powertoys_gpo::getDisableAutomaticUpdateDownloadValue() == powertoys_gpo::gpo_rule_configured_enabled)
         {
             Logger::info(L"Automatic download of updates is disabled by GPO.");
@@ -323,7 +323,7 @@ void CheckForUpdatesCallback()
         else
         {
             // Auto download setting
-            bool download_update = !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
+            bool download_update = can_install_official_releases() && !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
             if (powertoys_gpo::getDisableAutomaticUpdateDownloadValue() == powertoys_gpo::gpo_rule_configured_enabled)
             {
                 Logger::info(L"Automatic download of updates is disabled by GPO.");

@@ -331,6 +331,12 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
     logFilePath.append(LogSettings::updateLogPath);
     Logger::init(LogSettings::updateLoggerName, logFilePath.wstring(), PTSettingsHelper::get_log_settings_file_location());
 
+    if ((action == UPDATE_NOW_LAUNCH_STAGE1 || action == UPDATE_NOW_LAUNCH_STAGE2) && !updating::can_install_official_releases())
+    {
+        Logger::error("Official PowerToys installers are blocked in this custom build");
+        return 1;
+    }
+
     if (action == UPDATE_NOW_LAUNCH_STAGE1)
     {
         // Backup config files before the update to protect against corruption

@@ -9,11 +9,13 @@ Before committing it checks that every customized line and removed file survived
 
 .EXAMPLE
 .\tools\build\sync-upstream.ps1                  # latest stable release
+.\tools\build\sync-upstream.ps1 -Preview         # newest release, previews included
 .\tools\build\sync-upstream.ps1 -Tag v0.103.3551 # specific release
 .\tools\build\sync-upstream.ps1 -Continue        # after resolving conflicts
 #>
 param (
     [string]$Tag,
+    [switch]$Preview,
     [switch]$Continue,
     # Commit even though the check reported lost customizations (only after reviewing them).
     [switch]$AcceptMissing
@@ -111,7 +113,19 @@ if (Invoke-Git status --porcelain) { throw 'Commit or stash your changes first.'
 
 if (-not $Tag) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    $Tag = (Invoke-RestMethod 'https://api.github.com/repos/microsoft/PowerToys/releases/latest' -UserAgent 'PowerToys-sync').tag_name
+    # Plain git and web lookups: the GitHub API allows only 60 anonymous calls an hour.
+    if ($Preview) {
+        $Tag = Invoke-Git ls-remote --refs --tags $upstreamUrl | ForEach-Object { ($_ -split '/')[-1] } |
+            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]$_.Substring(1) } | Select-Object -Last 1
+    } else {
+        $request = [Net.WebRequest]::Create('https://github.com/microsoft/PowerToys/releases/latest')
+        $request.Method = 'HEAD'
+        $request.UserAgent = 'PowerToys-sync'
+        $response = $request.GetResponse()
+        $Tag = $response.ResponseUri.Segments[-1]
+        $response.Close()
+    }
 }
 if ($Tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Unexpected release tag '$Tag'." }
 
